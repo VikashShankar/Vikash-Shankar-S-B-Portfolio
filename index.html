@@ -1,0 +1,1351 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Vikash Shankar Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of a robotics and automation engineer from Coimbatore. A calm single-view site with a flat, calm look with one gradient accent on the name. Top-right buttons open separate pages for experience, projects (with an expandable autonomous mobile robot case study), research, certifications and a resume with a download, a preview and a copyable email. The home page also carries education and skills. The robot page mixes real-hardware mapping videos and motor-encoder plots with simulation results. Also known as a CV site or engineer portfolio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: fixed soft-gradient stage with drifting blobs; top-right pill nav; one view at a time, each view fades in with staggered children. */
+:root {
+  --bg: #F7F2E8;
+  --bg2: #FFFFFF;
+  --surface: rgba(255,255,255,0.72);
+  --solid: #FFFDF9;
+  --ink: #1B2430;
+  --muted: #5E6672;
+  --line: rgba(27,36,48,0.14);
+  --g1: #1F3A5F;
+  --g2: #0E8F8A;
+  --g3: #E8743B;
+  --btn-ink: #FFFFFF;
+  --s1: #2B6CB0; --s2: #D9622B;
+  --hw: #0E8F8A; --sim: #6D5BD0; --nx: #8A919B;
+  --blob1: rgba(14,143,138,0.20);
+  --blob2: rgba(232,116,59,0.20);
+  --blob3: rgba(120,110,200,0.16);
+  --card1: rgba(14,143,138,0.14);
+  --card2: rgba(232,116,59,0.16);
+  --card3: rgba(120,110,200,0.15);
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1519; --bg2: #151D22; --surface: rgba(30,41,48,0.72); --solid: #182229; --ink: #ECF1F3; --muted: #9DABB3; --line: rgba(236,241,243,0.16);
+    --g1: #7FD6CD; --g2: #A9B4FF; --g3: #FFA06B; --btn-ink: #0F1519; --s1: #4A90D9; --s2: #E8743B; --hw: #7FD6CD; --sim: #A9B4FF; --nx: #9DABB3;
+    --blob1: rgba(80,200,190,0.16); --blob2: rgba(255,140,90,0.13); --blob3: rgba(140,130,240,0.15);
+    --card1: rgba(80,200,190,0.13); --card2: rgba(255,140,90,0.13); --card3: rgba(140,130,240,0.14);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1519; --bg2: #151D22; --surface: rgba(30,41,48,0.72); --solid: #182229; --ink: #ECF1F3; --muted: #9DABB3; --line: rgba(236,241,243,0.16);
+  --g1: #7FD6CD; --g2: #A9B4FF; --g3: #FFA06B; --btn-ink: #0F1519; --s1: #4A90D9; --s2: #E8743B; --hw: #7FD6CD; --sim: #A9B4FF; --nx: #9DABB3;
+  --blob1: rgba(80,200,190,0.16); --blob2: rgba(255,140,90,0.13); --blob3: rgba(140,130,240,0.15);
+  --card1: rgba(80,200,190,0.13); --card2: rgba(255,140,90,0.13); --card3: rgba(140,130,240,0.14);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  background: linear-gradient(160deg, var(--bg2) 0%, var(--bg) 55%, var(--bg) 100%);
+  font: 400 16px/1.6 var(--body);
+  padding-block: 0 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.stage { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.stage i { position: absolute; display: block; filter: blur(60px); border-radius: 50%; animation: drift 26s ease-in-out infinite alternate; }
+.stage i:nth-child(1) { width: 46vmax; height: 46vmax; left: -12vmax; top: -14vmax; background: var(--blob1); }
+.stage i:nth-child(2) { width: 38vmax; height: 38vmax; right: -10vmax; top: 18vh; background: var(--blob2); animation-duration: 32s; animation-delay: -8s; }
+.stage i:nth-child(3) { width: 34vmax; height: 34vmax; left: 25vw; bottom: -18vmax; background: var(--blob3); animation-duration: 38s; animation-delay: -15s; }
+@keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(5vmax, 4vmax) scale(1.12); } }
+
+.wrap { max-width: 1080px; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--g3); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.08; letter-spacing: -0.015em; }
+p { margin: 0; }
+.eyebrow { font: 600 0.75rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+/* header + nav */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding-block: 0.8rem; flex-wrap: wrap; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 31; background: var(--bg); }
+.mark { font: 800 1.15rem var(--display); text-decoration: none; letter-spacing: -0.02em; }
+.mark b { background: linear-gradient(90deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.45rem; flex-wrap: wrap; justify-content: flex-end; }
+.pill {
+  display: inline-block; font: 600 0.86rem/1 var(--body); text-decoration: none; padding: 0.62rem 0.95rem; border-radius: 999px;
+  border: 1.5px solid transparent; color: var(--ink);
+  background: linear-gradient(var(--solid), var(--solid)) padding-box, linear-gradient(135deg, var(--g1), var(--g2)) border-box;
+  box-shadow: 0 4px 14px -8px rgba(20,30,45,0.35);
+  transition: transform .25s ease, box-shadow .25s ease, color .25s ease;
+  position: relative; overflow: hidden;
+}
+.pill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, var(--g1), var(--g2), var(--g3)); background-size: 200% 100%; background-position: 100% 0; opacity: 0; transition: opacity .3s ease, background-position .6s ease; z-index: -1; }
+.pill { isolation: isolate; }
+.pill:hover, .pill[aria-current="page"] { color: var(--btn-ink); transform: translateY(-2px); box-shadow: 0 8px 20px -8px var(--g1); }
+.pill:hover::after, .pill[aria-current="page"]::after { opacity: 1; background-position: 0 0; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; font: 600 0.95rem var(--body); text-decoration: none; padding: 0.8rem 1.25rem; border-radius: 999px; border: 0; cursor: pointer; color: var(--btn-ink); background: linear-gradient(135deg, var(--g1), var(--g2) 60%, var(--g3) 140%); background-size: 160% 100%; transition: background-position .5s ease, transform .25s ease, box-shadow .25s ease; }
+.btn:hover { background-position: 100% 0; transform: translateY(-2px); box-shadow: 0 10px 24px -10px var(--g1); }
+.btn.ghost { color: var(--ink); background: linear-gradient(var(--solid), var(--solid)) padding-box, linear-gradient(135deg, var(--g1), var(--g2)) border-box; border: 1.5px solid transparent; }
+.btn.ghost:hover { color: var(--btn-ink); background: linear-gradient(135deg, var(--g1), var(--g2)) border-box; }
+
+/* views */
+.view[hidden] { display: none; }
+.view { padding-block: 1.5rem 2rem; }
+.view > * { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+.view > *:nth-child(2) { animation-delay: .08s; } .view > *:nth-child(3) { animation-delay: .16s; } .view > *:nth-child(4) { animation-delay: .24s; } .view > *:nth-child(5) { animation-delay: .32s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.vhead { max-width: 60ch; margin-bottom: 2rem; display: grid; gap: 0.7rem; }
+.vhead h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; }
+.vhead p { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+/* home */
+.home { display: grid; gap: 2rem; padding-top: 1.5rem; }
+.home h1 { font-size: clamp(2.6rem, 8vw, 5.4rem); font-weight: 800; }
+.home h1 span { background: linear-gradient(100deg, var(--g1), var(--g2) 55%, var(--g3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+.fact { font: 500 0.9rem var(--body); padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.quals { margin: 1.3rem 0 0; max-width: 820px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+.quals div { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 0.8rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.quals div:first-child { grid-column: 1 / -1; }
+.quals dt { font: 600 0.74rem/1.7 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--g2); }
+.quals dd { margin: 0; font-size: 0.98rem; }
+.quals dd small { color: var(--muted); font-size: 0.88rem; }
+@media (max-width: 760px) { .quals { grid-template-columns: minmax(0, 1fr); } .quals div { grid-template-columns: 6.4rem minmax(0, 1fr); } }
+.blobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; }
+.blob { padding: 1.8rem 1.7rem 1.9rem; display: grid; gap: 0.7rem; align-content: center; text-align: center; border-radius: 58% 42% 46% 54% / 52% 48% 56% 44%; animation: morph 16s ease-in-out infinite; border: 1px solid var(--line); min-height: 190px; }
+.blob:nth-child(1) { background: radial-gradient(circle at 25% 20%, var(--card1), transparent 80%), var(--surface); }
+.blob:nth-child(2) { background: radial-gradient(circle at 75% 25%, var(--card2), transparent 80%), var(--surface); animation-delay: -5s; animation-duration: 19s; }
+.blob:nth-child(3) { background: radial-gradient(circle at 40% 80%, var(--card3), transparent 80%), var(--surface); animation-delay: -10s; animation-duration: 22s; }
+@keyframes morph {
+  0%,100% { border-radius: 58% 42% 46% 54% / 52% 48% 56% 44%; }
+  33% { border-radius: 46% 54% 56% 44% / 58% 42% 50% 50%; }
+  66% { border-radius: 52% 48% 40% 60% / 46% 56% 44% 54%; }
+}
+.blob h3 { font-size: 1.05rem; font-weight: 700; padding-inline: 0.8rem; }
+.blob h3 + p { font: 600 clamp(1.15rem, 2.3vw, 1.4rem)/1.3 var(--display); padding-inline: 0.8rem; }
+.do { display: grid; gap: 0.5rem; max-width: 52ch; }
+.do h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 700; }
+.do p { color: var(--muted); }
+
+.about { max-width: 58ch; margin-top: 1.1rem; font-size: 1.1rem; }
+.about a { font-weight: 600; font-size: 0.95rem; white-space: nowrap; background: linear-gradient(90deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration: none; border-bottom: 1.5px solid var(--g2); }
+.about .qs { display: block; font: 700 clamp(1.5rem, 3.6vw, 2.2rem)/1.15 var(--display); margin-bottom: 0.6rem; background: linear-gradient(100deg, var(--g1), var(--g2) 60%, var(--g3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.do .closing { margin-top: 0.9rem; font: 700 clamp(1.05rem, 2.2vw, 1.3rem)/1.3 var(--display); color: var(--ink); padding-left: 0.9rem; border-left: 3px solid; border-image: linear-gradient(var(--g1), var(--g2), var(--g3)) 1; }
+/* qualification */
+.edu { display: grid; gap: 1rem; margin-bottom: 1.4rem; }
+.edu .card { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.5rem; align-items: center; padding: clamp(1.1rem, 3vw, 1.7rem); }
+.edu .big { font: 800 clamp(2.2rem, 5vw, 3.2rem)/1 var(--display); font-variant-numeric: tabular-nums; background: linear-gradient(135deg, var(--g1), var(--g2) 60%, var(--g3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.edu .big small { display: block; font: 600 0.72rem var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); -webkit-text-fill-color: var(--muted); margin-top: 0.4rem; }
+.edu h3 { font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-weight: 700; }
+.edu .sub { color: var(--muted); margin-top: 0.25rem; }
+.edu .when { font: 600 0.78rem var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--g2); margin-top: 0.7rem; }
+.twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.twocol .card { padding: 1.3rem 1.5rem; display: grid; gap: 0.8rem; }
+.twocol h3 { font-size: 1.1rem; font-weight: 700; }
+@media (max-width: 760px) { .edu .card { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; } }
+/* skills */
+.skillgroup { display: grid; gap: 1rem; margin-bottom: 2.2rem; }
+.skillgroup h3 { font-size: 1.25rem; font-weight: 700; }
+.skillgroup > p { color: var(--muted); max-width: 60ch; font-size: 0.95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.chip { font: 500 0.88rem var(--body); padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.chip.strong { font-weight: 600; color: var(--ink); border: 1.5px solid transparent; background: linear-gradient(var(--solid), var(--solid)) padding-box, linear-gradient(135deg, var(--g1), var(--g2) 60%, var(--g3)) border-box; padding: 0.55rem 0.95rem; display: inline-flex; align-items: baseline; gap: 0.5rem; }
+.chip.strong small { font: 500 0.68rem var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--g2); }
+.quiet-label { font: 600 0.78rem var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+/* experience */
+.tl { position: relative; display: grid; gap: 1.6rem; padding-left: 1.8rem; }
+.tl::before { content: ""; position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0.6rem; width: 2px; background: linear-gradient(var(--g1), var(--g2), transparent); }
+.role { position: relative; padding: clamp(1.2rem, 3vw, 1.9rem); }
+.role::before { content: ""; position: absolute; left: calc(-1.8rem + 0.1rem); top: 2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: linear-gradient(135deg, var(--g1), var(--g2)); box-shadow: 0 0 0 5px var(--bg); }
+.role .when { font: 600 0.8rem var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--g2); }
+.role h3 { font-size: clamp(1.3rem, 3vw, 1.7rem); margin-top: 0.4rem; font-weight: 700; }
+.role .org { color: var(--muted); margin-top: 0.2rem; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.8rem; margin-block: 1.4rem; }
+.metric { padding: 0.9rem 1rem; border-radius: 14px; background: linear-gradient(135deg, var(--card1), var(--card3)); }
+.metric b { display: block; font: 800 1.7rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.metric span { display: block; margin-top: 0.35rem; font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+.role ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.55rem; max-width: 70ch; }
+.role li::marker { color: var(--g2); }
+
+/* projects */
+.proj { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: center; margin-bottom: 2.4rem; }
+.proj .pic { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--solid); min-width: 0; }
+.proj .pic img, .proj .pic video, .proj .pic svg { display: block; width: 100%; height: auto; }
+.proj .pic video, .proj .pic img.fill { aspect-ratio: 4 / 3; object-fit: cover; background: #111; }
+.proj .txt { display: grid; gap: 0.8rem; min-width: 0; }
+.proj h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; }
+.proj .tag { font: 600 0.75rem var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--g2); }
+.proj p { color: var(--muted); max-width: 54ch; }
+.proj .chips .chip { font-size: 0.8rem; padding: 0.3rem 0.65rem; }
+.mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+.mini .card { padding: 1.2rem 1.3rem; display: grid; gap: 0.4rem; }
+.mini h3 { font-size: 1.1rem; font-weight: 700; }
+.mini p { font-size: 0.92rem; color: var(--muted); }
+.mini .tag { font: 600 0.72rem var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--g2); }
+.started { margin-block: 3rem 1.6rem; max-width: 60ch; display: grid; gap: 0.6rem; }
+.started h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; }
+.started p { color: var(--muted); }
+
+/* research */
+.paper { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: start; }
+.paper figure { margin: 0; padding: 0.8rem; background: #fff; border-radius: 20px; border: 1px solid var(--line); position: sticky; top: 5.5rem; }
+.paper figure img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.paper figcaption { font-size: 0.8rem; color: #5a626d; padding: 0.6rem 0.3rem 0.2rem; }
+.paper .txt { display: grid; gap: 1.1rem; min-width: 0; }
+.paper h3 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 700; }
+.authors { color: var(--muted); font-size: 0.92rem; }
+.pfacts { color: var(--muted); font-size: 0.92rem; }
+.mypart { font-size: 0.95rem; }
+.mypart b { font-weight: 600; }
+.badges { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.badge { font: 600 0.75rem var(--body); padding: 0.3rem 0.7rem; border-radius: 999px; background: linear-gradient(135deg, var(--card1), var(--card3)); border: 1px solid var(--line); }
+.points { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.points li { padding-left: 1rem; border-left: 3px solid; border-image: linear-gradient(var(--g1), var(--g2)) 1; }
+.points b { display: block; font-family: var(--display); font-size: 1.05rem; }
+.points span { color: var(--muted); font-size: 0.95rem; }
+.layers { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.layers span { font: 500 0.8rem var(--body); padding: 0.3rem 0.65rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
+
+/* certification */
+.certs { position: relative; display: grid; gap: 2.2rem; }
+.certs::before { content: ""; position: absolute; left: 45px; top: 46px; bottom: 46px; width: 2px; background: linear-gradient(var(--g1), var(--g2), var(--g3)); opacity: 0.35; }
+.cgroup { position: relative; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 1.2rem 2.2rem; align-items: start; }
+.ring { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(from 200deg, var(--g1), var(--g2), var(--g3), var(--g1)); padding: 3px; transition: transform .4s ease; position: relative; }
+.ring span { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; background: var(--solid); font: 700 1.2rem var(--display); }
+.cgroup:hover .ring { transform: rotate(-8deg) scale(1.05); }
+.citems { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 2.2rem; padding-top: 0.2rem; min-width: 0; }
+.citem { padding: 0.85rem 0; border-top: 1px solid var(--line); display: grid; gap: 0.15rem; min-width: 0; }
+.citem b { font-weight: 600; }
+.citem span { color: var(--muted); font-size: 0.9rem; }
+.citem a { justify-self: start; margin-top: 0.25rem; color: var(--g2); font: 600 0.82rem var(--body); text-decoration: none; border-bottom: 1.5px solid transparent; }
+.citem a:hover { border-bottom-color: var(--g2); }
+@media (max-width: 760px) {
+  .certs::before { left: 31px; top: 32px; bottom: 32px; }
+  .cgroup { grid-template-columns: 64px minmax(0, 1fr); gap: 1rem; }
+  .ring { width: 64px; height: 64px; }
+  .ring span { font-size: 0.95rem; }
+}
+.citem .vlink { justify-self: start; margin-top: 0.25rem; padding: 0; background: none; border: 0; border-bottom: 1.5px solid transparent; cursor: pointer; color: var(--g2); font: 600 0.82rem var(--body); }
+.citem .vlink:hover { border-bottom-color: var(--g2); }
+.lb { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1rem max(1rem, env(safe-area-inset-left, 0px)); background: rgba(12,18,24,0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lb[hidden] { display: none; }
+.lb-card { width: min(960px, 100%); max-height: calc(100vh - 2rem); display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--solid); border-radius: 18px; border: 1px solid var(--line); overflow: hidden; }
+.lb-bar { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); }
+.lb-bar b { font: 700 1rem var(--display); min-width: 0; }
+.lb-bar span { display: flex; gap: 0.5rem; align-items: center; }
+.lb-bar .btn { padding: 0.5rem 0.9rem; font-size: 0.85rem; }
+.lb-x { width: 2.2rem; height: 2.2rem; padding: 0 !important; justify-content: center; }
+.lb-body { overflow: auto; padding: 0.8rem; background: #e9ecee; }
+.lb-body img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.lb-note { font-size: 0.8rem; color: var(--muted); padding: 0.5rem 1rem 0.7rem; }
+/* resume */
+.resume-top { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-bottom: 1.4rem; }
+.sheets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.sheets img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: #fff; box-shadow: 0 18px 40px -24px rgba(20,30,50,0.45); }
+.connect { margin-top: 2.2rem; padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+.connect h3 { font-size: 1.5rem; font-weight: 700; }
+.mailrow { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+.mail { font: 600 1.05rem var(--body); user-select: all; padding: 0.55rem 0.9rem; border-radius: 12px; background: var(--solid); border: 1px solid var(--line); overflow-wrap: anywhere; }
+.status { font-size: 0.85rem; color: var(--muted); min-height: 1.3em; }
+
+@media (max-width: 760px) {
+  .proj, .paper, .sheets { grid-template-columns: minmax(0, 1fr); }
+  .paper figure { position: static; }
+  header.top { flex-wrap: nowrap; align-items: center; gap: 0.6rem; }
+  nav { min-width: 0; flex: 1; overflow-x: auto; scrollbar-width: none; margin-block: -8px; }
+  nav::-webkit-scrollbar { display: none; }
+  nav ul { flex-wrap: nowrap; justify-content: flex-start; padding: 8px 2px; }
+  .pill { white-space: nowrap; flex-shrink: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage i, .blob { animation: none; }
+  .view > * { animation: none; }
+  .pill, .btn, .ring { transition: none; }
+}
+
+/* ---- nav: one row, every pill (Home included) shares the same box, height and baseline ---- */
+header.top { justify-content: space-between; }
+header.top nav { min-width: 0; }
+nav ul { align-items: center; }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0 0.95rem; line-height: 1; }
+
+/* ---- AMR case study ---- */
+.amr > section { margin-top: 3.4rem; }
+.amr > section:first-child { margin-top: 0; }
+.amr .vhead h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+.amr [id] { scroll-margin-top: 5rem; }
+.sec-head { display: grid; gap: 0.6rem; max-width: 62ch; margin-bottom: 1.4rem; }
+.sec-head h3 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 700; }
+.sec-head p { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.st { display: inline-flex; align-items: center; gap: 0.45rem; font: 600 0.72rem/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.4rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; color: var(--ink); }
+.st::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--dot, var(--muted)); }
+.st.hw { --dot: var(--hw); } .st.sim { --dot: var(--sim); } .st.next { --dot: var(--nx); }
+.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.3rem; }
+.jumpbtn { font: 600 0.86rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 0.9rem; cursor: pointer; transition: transform .25s ease, border-color .25s ease; }
+.jumpbtn:hover { transform: translateY(-2px); border-color: var(--g2); }
+.metrics.wide { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.matrix { padding: 0.3rem 1.3rem; }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 1rem; align-items: center; padding: 0.85rem 0; border-top: 1px solid var(--line); }
+.mrow:first-child { border-top: 0; }
+.mrow b { font-weight: 600; }
+.mrow .d { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 0.1rem; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; align-items: start; }
+.figs.sm { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+figure.fig { margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--solid); min-width: 0; }
+figure.fig .im { display: grid; place-items: center; background: #fff; padding: 0.4rem; }
+figure.fig .im.dark { background: #0d1215; padding: 0; }
+figure.fig img { display: block; max-width: 100%; height: auto; }
+figure.fig.fillw img { width: 100%; }
+figure.fig figcaption { padding: 0.7rem 0.9rem 0.85rem; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+figure.fig figcaption b { color: var(--ink); font-weight: 600; }
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 2.2rem; margin: 1.4rem 0 0; }
+.specs div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0.8rem; padding: 0.65rem 0; border-top: 1px solid var(--line); }
+.specs dt { font: 600 0.74rem/1.7 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--g2); }
+.specs dd { margin: 0; font-size: 0.96rem; }
+.diagram { padding: 1rem; overflow-x: auto; margin-top: 1.6rem; }
+.diagram svg { display: block; width: 100%; min-width: 700px; height: auto; }
+.diagram .dt { font: 700 14px var(--display); fill: var(--ink); text-anchor: middle; }
+.diagram .ds { font: 500 11.5px var(--body); fill: var(--muted); text-anchor: middle; }
+.diagram .dl { font: 600 11px var(--body); fill: var(--muted); }
+.diagram .eb { font: 600 10px var(--body); letter-spacing: 0.14em; fill: var(--muted); }
+.diagram .bx { fill: var(--solid); stroke: var(--ink); stroke-opacity: 0.3; stroke-width: 1.4; }
+.diagram .ln { fill: none; stroke: var(--ink); stroke-opacity: 0.6; stroke-width: 1.6; }
+.diagram .ln.dash { stroke-dasharray: 5 5; }
+.diagram .ah { fill: none; stroke: var(--ink); stroke-opacity: 0.75; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.diagram .t1 { fill: var(--card1); } .diagram .t2 { fill: var(--card2); } .diagram .t3 { fill: var(--card3); }
+.vidgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; align-items: start; }
+.vidgrid.one { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+.vidgrid.sim3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 0.6rem; }
+.dur { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.simnote { font-size: 0.82rem; color: var(--muted); margin: 0 0 1.2rem; }
+@media (max-width: 900px) { .vidgrid.sim3 { grid-template-columns: minmax(0, 1fr); } }
+.vid { margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--solid); min-width: 0; }
+.vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0d1215; }
+.vid figcaption { padding: 0.75rem 0.95rem 0.9rem; font-size: 0.88rem; color: var(--muted); display: grid; gap: 0.5rem; }
+.vid figcaption b { color: var(--ink); font-weight: 600; }
+.chartcard { padding: 1.2rem 1.3rem 1rem; margin-top: 1.2rem; }
+.chartcard h4 { font: 700 1.1rem var(--display); margin: 0; }
+.chartcard .sub { color: var(--muted); font-size: 0.88rem; margin-top: 0.25rem; }
+.lg { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0.9rem 0 0.4rem; font-size: 0.86rem; }
+.lg span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.lg i { width: 0.8rem; height: 0.8rem; border-radius: 3px; display: inline-block; }
+.chartwrap { position: relative; overflow-x: auto; }
+.chartwrap svg { display: block; width: 100%; min-width: 520px; height: auto; }
+.chartwrap .gl { stroke: var(--ink); stroke-opacity: 0.1; stroke-width: 1; }
+.chartwrap .zl { stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 1.5; }
+.chartwrap .tk { font: 500 11px var(--body); fill: var(--muted); }
+.chartwrap .cat { font: 600 12.5px var(--body); fill: var(--ink); text-anchor: middle; }
+.chartwrap .vl { font: 600 11.5px var(--body); fill: var(--ink); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.chartwrap .bar { cursor: default; }
+.chartwrap .bar:hover, .chartwrap .bar:focus { opacity: 0.82; outline: none; }
+.tip { position: absolute; pointer-events: none; z-index: 5; font: 600 0.8rem/1.3 var(--body); padding: 0.4rem 0.6rem; border-radius: 8px; background: var(--ink); color: var(--bg); white-space: nowrap; transform: translate(-50%, -100%); }
+.tip[hidden] { display: none; }
+details.tbl { margin-top: 0.6rem; font-size: 0.88rem; }
+details.tbl summary { cursor: pointer; font-weight: 600; color: var(--g2); }
+details.tbl table { border-collapse: collapse; margin-top: 0.6rem; width: 100%; max-width: 520px; font-variant-numeric: tabular-nums; }
+details.tbl th, details.tbl td { text-align: left; padding: 0.35rem 0.6rem; border-top: 1px solid var(--line); }
+details.tbl th { font-weight: 600; color: var(--muted); }
+.srcnote { color: var(--muted); font-size: 0.8rem; margin-top: 0.7rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.tab { font: 600 0.86rem var(--body); color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 0.5rem 0.95rem; cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--btn-ink); border-color: transparent; background: linear-gradient(135deg, var(--g1), var(--g2)); }
+.plotview { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 1.2rem; align-items: start; }
+.plotview figure { margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+.plotview img { display: block; width: 100%; height: auto; }
+.plotnote { display: grid; gap: 0.6rem; align-content: start; }
+.plotnote h4 { font: 700 1.2rem var(--display); margin: 0; }
+.plotnote p { color: var(--muted); font-size: 0.95rem; }
+.calc { margin: 0; padding: 1rem 1.2rem; font: 500 0.9rem/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; white-space: pre; font-variant-numeric: tabular-nums; }
+.finds { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.find { padding: 1.2rem 1.3rem; display: grid; gap: 0.55rem; align-content: start; }
+.find h4 { font: 700 1.1rem var(--display); margin: 0; }
+.find p { color: var(--muted); font-size: 0.94rem; }
+.find .tag { font: 600 0.72rem var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--g2); }
+.checklist { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; }
+.checklist li::marker { color: var(--g2); }
+.credits { padding: 1.2rem 1.4rem; display: grid; gap: 0.3rem; color: var(--muted); font-size: 0.92rem; }
+.credits b { color: var(--ink); font-weight: 600; }
+.proj .pic img.portrait { aspect-ratio: 4 / 5; max-height: 470px; object-fit: cover; object-position: center 70%; }
+@media (max-width: 760px) {
+  .plotview { grid-template-columns: minmax(0, 1fr); }
+  .mrow { grid-template-columns: minmax(0, 1fr); }
+  .mrow .st { justify-self: start; }
+}
+.pill[aria-current="page"] { transform: none; }
+.figs.pair { align-items: stretch; }
+.figs.pair figure.fig { display: flex; flex-direction: column; }
+.figs.pair figure.fig .im { flex: 1; display: grid; place-items: center; }
+.figs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.figs.sm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.finds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.amr .twocol .card { align-content: start; }
+@media (max-width: 760px) { .figs.two, .finds { grid-template-columns: minmax(0, 1fr); } .figs.sm { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .figs.sm { grid-template-columns: minmax(0, 1fr); } }
+.proj.featured { margin-bottom: 1.2rem; }
+details.case { margin-bottom: 3rem; scroll-margin-top: 4.5rem; }
+details.case > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.3rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); font: 700 1.05rem var(--display); }
+details.case > summary::-webkit-details-marker { display: none; }
+details.case > summary::after { content: ""; width: 0.6rem; height: 0.6rem; border-right: 2px solid var(--g2); border-bottom: 2px solid var(--g2); transform: rotate(45deg); transition: transform .25s ease; margin-right: 0.3rem; }
+details.case[open] > summary::after { transform: rotate(-135deg); }
+details.case[open] > summary { margin-bottom: 1.8rem; }
+
+/* ---- 3D robot viewer ---- */
+.vzwrap { min-width: 0; display: grid; gap: 0.8rem; }
+.vz { position: relative; aspect-ratio: 4 / 5; border-radius: 22px; border: 1px solid var(--line); overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(ellipse at 50% 42%, var(--surface), transparent 72%), linear-gradient(160deg, var(--card1), var(--card3)); }
+.vz.drag { cursor: grabbing; }
+.vz canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vz .vzfb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vz.live .vzfb { display: none; }
+.vzdesc { min-height: 0; font-size: 0.92rem; color: var(--muted); max-width: 46ch; }
+.vzdesc b { color: var(--ink); }
+.vznote { font-size: 0.78rem; color: var(--muted); opacity: 0.85; }
+.postercard { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1.3rem; align-items: center; padding: 1.1rem 1.3rem; margin-top: 1.4rem; }
+.postercard h3 { font-size: 1.2rem; font-weight: 700; margin: 0.4rem 0 0.4rem; }
+.postercard p:not(.eyebrow) { color: var(--muted); font-size: 0.92rem; max-width: 56ch; margin-bottom: 0.8rem; }
+.pthumb { padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; cursor: pointer; box-shadow: 0 14px 28px -18px rgba(20,30,50,0.5); transition: transform .25s ease; }
+.pthumb:hover { transform: translateY(-3px) rotate(-1deg); }
+.pthumb img { display: block; width: 100%; height: auto; }
+@media (max-width: 480px) { .postercard { grid-template-columns: 84px minmax(0, 1fr); gap: 1rem; } }
+.vzov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.vzov line { stroke: var(--g2); stroke-width: 1; opacity: 0.75; }
+.vzov circle { fill: var(--g2); }
+.vzlabs { position: absolute; inset: 0; pointer-events: none; }
+.vzlab { position: absolute; font: 600 0.7rem/1 var(--body); padding: 0.28rem 0.55rem; border-radius: 999px; white-space: nowrap; color: var(--ink); background: var(--solid); border: 1px solid var(--line); }
+.vzlab.pop { border-color: var(--g2); box-shadow: 0 6px 18px -8px var(--g1); animation: vzpop .5s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes vzpop { from { transform: scale(0.5); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vzlab.pop { animation: none; } }
+
+/* One accent only: the name and the current nav button carry the gradient. Everything else is flat. */
+body { background: var(--bg); }
+.stage i { display: none; }
+.pill, .btn.ghost, .chip.strong { background: var(--solid); border: 1.5px solid var(--line); }
+.pill::after { background: linear-gradient(135deg, var(--g1), var(--g2), var(--g3)); }
+.pill:hover { color: var(--ink); border-color: var(--g2); box-shadow: none; transform: none; }
+.pill[aria-current="page"] { border-color: transparent; box-shadow: none; }
+.pill[aria-current="page"]::after { opacity: 1; }
+.btn { background: var(--ink); color: var(--bg); }
+.btn:hover { background: var(--g2); color: var(--btn-ink); box-shadow: none; }
+.btn.ghost { color: var(--ink); background: var(--solid); border: 1.5px solid var(--line); }
+.btn.ghost:hover { background: var(--surface); border-color: var(--g2); color: var(--ink); }
+.about a { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--g2); }
+.about .qs { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); }
+.edu .big { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); }
+.do .closing, .points li { border-image: none; border-left-color: var(--g2); }
+.blob { animation: none; border-radius: 20px; background: var(--surface) !important; }
+.tl::before { background: var(--line); }
+.role::before { background: var(--g2); }
+.certs::before { background: var(--line); opacity: 1; }
+.ring { background: var(--line); }
+.metric, .badge { background: var(--surface); }
+.tab[aria-selected="true"] { background: var(--g2); color: var(--btn-ink); }
+.vz, .vzwrap .vz { background: var(--surface); }
+</style>
+
+<div class="stage" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="pill" href="#home">Home</a>
+    <nav aria-label="Pages">
+      <ul>
+        <li><a class="pill" href="#experience">Experience</a></li>
+        <li><a class="pill" href="#projects">Projects</a></li>
+        <li><a class="pill" href="#research">Research</a></li>
+        <li><a class="pill" href="#certification">Certification</a></li>
+        <li><a class="pill" href="#resume">Resume</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <main class="view" id="v-home">
+    <div class="home">
+      <div>
+        <p class="eyebrow">Who am I?</p>
+        <h1 style="margin-top:0.9rem">S B Vikash <span>Shankar</span></h1>
+        <div class="facts"><span class="fact">Born and brought up in Coimbatore</span><span class="fact">Tamil · English · Telugu</span></div>
+        <p class="about"><strong class="qs">Why? How? What?</strong>Curiosity might kill the cat, but it’s the only thing that makes me who I am.</p>
+      </div>
+      <div class="blobs">
+        <div class="card blob"><h3>Motto</h3><p>Learn, unlearn and relearn.</p></div>
+        <div class="card blob"><h3>Value</h3><p>My skills are my greatest asset.</p></div>
+        <div class="card blob"><h3>Morale</h3><p>The simulation approved. Reality pushed back. I bridged the gap.</p></div>
+      </div>
+      <div class="do">
+        <p class="eyebrow">What I do</p>
+        <h2>I identify weaknesses.</h2>
+        <p>In a robot, in a process, in myself. Then I fix them.</p>
+        <p class="closing">I like taking the “what if” and making it exact.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- EXPERIENCE -->
+  <main class="view" id="v-experience" hidden>
+    <div class="vhead"><p class="eyebrow">Experience</p><h2>From learning to contributing</h2><p>One full-time role on a production floor and one internship in automotive manufacturing.</p></div>
+    <div class="tl">
+      <article class="card role">
+        <span class="when">Jul 2025 – Apr 2026</span>
+        <h3>Robotics, Machine and Vision</h3>
+        <p class="org">Titan Engineering and Automation Limited, Unit 1 (Client)</p>
+        <div class="metrics">
+          <div class="metric"><b>25%</b><span>shorter cycle time across stations</span></div>
+          <div class="metric"><b>99.1%</b><span>pick success rate in production</span></div>
+          <div class="metric"><b>1200→60 µm</b><span>place deviation after calibration</span></div>
+          <div class="metric"><b>Cpk 2.0</b><span>against a 1.33 threshold</span></div>
+          <div class="metric"><b>~40%</b><span>faster technician onboarding</span></div>
+        </div>
+        <ul>
+          <li>Worked on a ₹7 crore automation project.</li>
+          <li>Programmed Epson SCARA robots and integrated them with a Siemens PLC and Cognex vision.</li>
+          <li>Found a gripper misalignment, added a precision shim and cut positional variation by 40%.</li>
+        </ul>
+      </article>
+      <article class="card role">
+        <span class="when">May – Jun 2024</span>
+        <h3>Corporate Manufacturing Engineering Intern</h3>
+        <p class="org">Pricol Limited · ORV / 4-Wheeler</p>
+        <ul style="margin-top:1.1rem">
+          <li>Designed a pneumatic automated polythene cutter in SolidWorks for crystal wrapping.</li>
+          <li>Studied the PFMEA on the VECVL assembly line to understand its failure modes and how they are reduced.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <!-- PROJECTS -->
+  <main class="view" id="v-projects" hidden>
+    <div class="vhead"><p class="eyebrow">Projects</p><h2>Theory into practice</h2></div>
+
+    <article class="proj featured">
+      <div class="vzwrap">
+        <div class="vz" id="vz" role="img" aria-label="Interactive 3D model of the autonomous mobile robot. Drag to rotate it, or use the buttons to explode and rebuild it.">
+          <img class="vzfb" src="media/amr/robot-side.jpg" alt="The built autonomous mobile robot seen from the side: an aluminium frame with acrylic shelves, a LiDAR on top, the battery and wiring at the bottom and a drive wheel" loading="lazy">
+        </div>
+        <p class="vzdesc" id="vzdesc" hidden aria-live="polite"></p>
+      </div>
+      <div class="txt">
+        <span class="tag">Final-year project · 2025</span>
+        <h3>Autonomous Mobile Robot with ROS 2</h3>
+        <p>An indoor robot built to carry a 300 × 300 × 150 mm payload. It maps a real room with LiDAR on the hardware, and plans routes and avoids moving obstacles in Gazebo simulation.</p>
+        <div class="chips"><span class="chip">ROS 2 Humble (simulation)</span><span class="chip">ROS 2 Jazzy (robot)</span></div>
+        <div><button class="btn" type="button" id="casebtn" aria-controls="case" aria-expanded="false">Open the case study</button></div>
+      </div>
+    </article>
+
+    <details class="case" id="case">
+      <summary>Case study: Autonomous Mobile Robot</summary>
+      <div class="amr">
+      <section id="amr-top">
+        <div class="vhead" style="max-width:68ch">
+          <p class="eyebrow">Final-year project · Mar to Apr 2025</p>
+          <h2>Autonomous Mobile Robot for Resource Handling</h2>
+          <p>An indoor robot built to carry a 300 × 300 × 150 mm payload through labs, hospital corridors and offices. A Raspberry Pi 5 runs ROS 2 for mapping and navigation, and an Arduino Nano closes the wheel-speed loop. Built with Sar Fredrick Rajaraj V under Dr. T. Mohanraj, Amrita School of Engineering, Coimbatore.</p>
+          <div class="legend" aria-label="Evidence labels used on this page">
+            <span class="st hw">Real hardware</span><span class="st sim">Simulation</span><span class="st next">Next step</span>
+          </div>
+          <div class="jump" role="navigation" aria-label="Jump to a section">
+            <button class="jumpbtn" type="button" data-jump="amr-build">The robot</button>
+            <button class="jumpbtn" type="button" data-jump="amr-map">Live mapping</button>
+            <button class="jumpbtn" type="button" data-jump="amr-nav">Navigation</button>
+            <button class="jumpbtn" type="button" data-jump="amr-data">Motor data</button>
+            <button class="jumpbtn" type="button" data-jump="amr-next">What next</button>
+          </div>
+        </div>
+        <div class="metrics wide">
+          <div class="metric"><b>300×300×150</b><span>payload bay, in mm</span></div>
+          <div class="metric"><b>450×350×550</b><span>overall width, depth and height, in mm</span></div>
+          <div class="metric"><b>10 Hz</b><span>wheel-speed feedback to ROS 2</span></div>
+          <div class="metric"><b>Ø140 mm</b><span>drive wheels, differential drive</span></div>
+        </div>
+        <div class="card matrix" style="margin-top:1.4rem">
+          <div class="mrow"><div><b>Wheel-speed feedback from encoders</b><span class="d">Left and right RPM published to ROS 2 and plotted live.</span></div><span class="st hw">Real hardware</span></div>
+          <div class="mrow"><div><b>Teleoperation with live RPM readout</b><span class="d">Keyboard drive while the terminal prints speed and turn rate.</span></div><span class="st hw">Real hardware</span></div>
+          <div class="mrow"><div><b>LiDAR scan and obstacle detection in RViz</b><span class="d">Scan points drawn around the robot model in real time.</span></div><span class="st hw">Real hardware</span></div>
+          <div class="mrow"><div><b>SLAM map and costmap of a real room</b><span class="d">Occupancy map grows as the robot is driven around.</span></div><span class="st hw">Real hardware</span></div>
+          <div class="mrow"><div><b>Goal navigation and waypoint following</b><span class="d">Nav2 with a Gazebo world and a simulated robot.</span></div><span class="st sim">Simulation</span></div>
+          <div class="mrow"><div><b>Avoiding a moving obstacle</b><span class="d">Dynamic Window Approach re-routes around a late obstacle.</span></div><span class="st sim">Simulation</span></div>
+          <div class="mrow"><div><b>Autonomous navigation on the real robot</b><span class="d">The map, costmap and wheel loop are in place for it.</span></div><span class="st next">Next step</span></div>
+        </div>
+        <div class="card postercard">
+          <button type="button" class="pthumb" id="pthumb" aria-label="Open the project poster"><img src="media/amr/poster-thumb.jpg" alt="Thumbnail of the A3 project poster" loading="lazy"></button>
+          <div>
+            <p class="eyebrow">Project poster</p>
+            <h3>The whole project on one A3 sheet</h3>
+            <p>Problem, objectives, drawing, SLAM and navigation results, as submitted by Team 1 from the Department of Mechanical Engineering, Amrita School of Engineering.</p>
+            <div><button class="btn" type="button" id="pview">View the poster</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="amr-build">
+        <div class="sec-head"><p class="eyebrow">Design and build</p><h3>From a drawing to an aluminium frame</h3><p>The first CAD concept sized the chassis around the payload. The built robot uses a three-level aluminium extrusion frame with acrylic shelves, a LiDAR on top and the electronics in the base.</p></div>
+        <div class="figs pair">
+          <figure class="fig"><div class="im"><img src="media/amr/cad-3d.jpg" alt="Isometric CAD view of the first robot concept: a box chassis with a payload shelf and a LiDAR on top" loading="lazy"></div><figcaption><b>CAD concept.</b> Payload bay above a low drive base, LiDAR on the roof.</figcaption></figure>
+          <figure class="fig fillw"><div class="im dark"><img src="media/amr/robot-side.jpg" alt="The built robot from the side: aluminium extrusion frame with acrylic shelves, a LiDAR on top, an orange battery pack and wiring on the bottom level" loading="lazy"></div><figcaption><b>As built.</b> Battery, wiring and motor driver sit on the bottom level, with two shelves above for payload.</figcaption></figure>
+        </div>
+        <figure class="fig" style="margin-top:1rem"><div class="im"><img src="media/amr/drawing.jpg" alt="Engineering drawing of the robot with payload showing top, front and side views with dimensions in millimetres" loading="lazy"></div><figcaption><b>Engineering drawing.</b> 450 mm wide, 350 mm deep and 550 mm tall including the LiDAR, on 140 mm drive wheels. Drawn by Vikash Shankar, March 2025.</figcaption></figure>
+
+        <dl class="specs">
+          <div><dt>Compute</dt><dd>Raspberry Pi 5 running ROS 2 Jazzy for SLAM, Nav2 and the motor node</dd></div>
+          <div><dt>Low level</dt><dd>Arduino Nano with an L298N driver for PWM, direction and encoder counting</dd></div>
+          <div><dt>Drive</dt><dd>Two DC gear motors with encoders (1000 counts per revolution) and a rear caster</dd></div>
+          <div><dt>Sensing</dt><dd>RPLiDAR A1, 360° scan, mounted at the centre of the roof</dd></div>
+          <div><dt>Frame</dt><dd>Aluminium extrusion with acrylic shelves, sized for a 300 × 300 × 150 mm payload</dd></div>
+          <div><dt>Tools</dt><dd>ROS 2 Jazzy on the robot, ROS 2 Humble on the laptop for Gazebo simulation, SLAM Toolbox, Nav2, RViz, PlotJuggler</dd></div>
+        </dl>
+
+        <div class="card diagram">
+          <svg viewBox="0 0 800 430" role="img" aria-labelledby="dgt dgd">
+            <title id="dgt">Signal path of the robot</title>
+            <desc id="dgd">The LiDAR feeds the Raspberry Pi 5 over USB. The Pi talks to a laptop over Wi-Fi and to the Arduino Nano over USB CDC in both directions. The Arduino drives the L298N, which powers the left and right motors. Each motor's encoder sends pulses back to the Arduino.</desc>
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M1.5 1.5L8.5 5L1.5 8.5"/></marker>
+            </defs>
+            <text class="eb" x="170" y="16">ON THE ROBOT</text>
+            <text class="eb" x="590" y="16">REMOTE</text>
+
+            <rect class="bx" x="170" y="34" width="130" height="52" rx="12"/><rect class="t3" x="170" y="34" width="130" height="52" rx="12"/>
+            <text class="dt" x="235" y="57">RPLiDAR A1</text><text class="ds" x="235" y="74">360° scan</text>
+
+            <rect class="bx" x="335" y="22" width="170" height="76" rx="14"/><rect class="t1" x="335" y="22" width="170" height="76" rx="14"/>
+            <text class="dt" x="420" y="50">Raspberry Pi 5</text><text class="ds" x="420" y="68">ROS 2 Jazzy · SLAM · Nav2</text><text class="ds" x="420" y="85">high-level control</text>
+
+            <rect class="bx" x="590" y="22" width="190" height="76" rx="14"/><rect class="t3" x="590" y="22" width="190" height="76" rx="14"/>
+            <text class="dt" x="685" y="50">Laptop</text><text class="ds" x="685" y="68">RViz · Gazebo · PlotJuggler</text><text class="ds" x="685" y="85">ROS 2 Humble · simulation</text>
+
+            <rect class="bx" x="335" y="150" width="170" height="60" rx="14"/><rect class="t2" x="335" y="150" width="170" height="60" rx="14"/>
+            <text class="dt" x="420" y="176">Arduino Nano</text><text class="ds" x="420" y="194">PWM out · encoder counts</text>
+
+            <rect class="bx" x="335" y="250" width="170" height="52" rx="14"/><rect class="t2" x="335" y="250" width="170" height="52" rx="14"/>
+            <text class="dt" x="420" y="273">L298N driver</text><text class="ds" x="420" y="290">H-bridge</text>
+
+            <rect class="bx" x="250" y="345" width="170" height="58" rx="14"/><rect class="t1" x="250" y="345" width="170" height="58" rx="14"/>
+            <text class="dt" x="335" y="369">Left motor</text><text class="ds" x="335" y="387">with encoder</text>
+            <rect class="bx" x="440" y="345" width="170" height="58" rx="14"/><rect class="t1" x="440" y="345" width="170" height="58" rx="14"/>
+            <text class="dt" x="525" y="369">Right motor</text><text class="ds" x="525" y="387">with encoder</text>
+
+            <path class="ln" d="M300 60H335" marker-end="url(#ah)"/><text class="dl" x="317" y="51" text-anchor="middle">USB</text>
+            <path class="ln dash" d="M505 60H590" marker-start="url(#ah)" marker-end="url(#ah)"/><text class="dl" x="547" y="51" text-anchor="middle">Wi-Fi</text>
+            <path class="ln" d="M420 98V150" marker-start="url(#ah)" marker-end="url(#ah)"/><text class="dl" x="432" y="128">USB CDC, both ways</text>
+            <path class="ln" d="M420 210V250" marker-end="url(#ah)"/><text class="dl" x="432" y="235">PWM and direction</text>
+            <path class="ln" d="M380 302V324H335V345" marker-end="url(#ah)"/>
+            <path class="ln" d="M460 302V324H525V345" marker-end="url(#ah)"/>
+            <path class="ln" d="M250 374H215V180H335" marker-end="url(#ah)"/><text class="dl" x="207" y="280" text-anchor="middle" transform="rotate(-90 207 280)">left encoder pulses</text>
+            <path class="ln" d="M610 374H645V180H505" marker-end="url(#ah)"/><text class="dl" x="657" y="280" text-anchor="middle" transform="rotate(-90 657 280)">right encoder pulses</text>
+
+            <rect class="bx" x="12" y="330" width="190" height="76" rx="14" stroke-dasharray="5 5"/>
+            <text class="dt" x="107" y="358">Battery + PDB</text><text class="ds" x="107" y="377">feeds every module</text><text class="ds" x="107" y="393">power wiring omitted</text>
+          </svg>
+        </div>
+      </section>
+
+      <section id="amr-map">
+        <div class="sec-head"><div class="legend"><span class="st hw">Real hardware</span></div><h3>Mapping a real room in real time</h3><p>The robot was driven by keyboard while SLAM built the map. This recording shows RViz live on the Pi, with the LiDAR scan and the occupancy grid appearing as the robot moves.</p></div>
+        <div class="vidgrid one">
+          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/mapping-poster.jpg"><source src="media/amr/mapping.mp4" type="video/mp4"></video><figcaption><span><b>Real-time environment mapping.</b></span></figcaption></figure>
+        </div>
+        <div class="figs two" style="margin-top:1rem">
+          <figure class="fig fillw"><div class="im dark"><img src="media/amr/room.jpg" alt="The test room: a plain room with a steel bed, a plastic chair and a window, with the robot standing on the tiled floor" loading="lazy"></div><figcaption><b>The test room.</b> A hostel room with a bed frame, a chair and a barred window. These are the obstacles the map has to pick up.</figcaption></figure>
+          <figure class="fig"><div class="im dark"><img src="media/amr/costmap.jpg" alt="Costmap of the room: thick bands around the walls and furniture with the robot at the centre" loading="lazy" style="width:100%;image-rendering:auto"></div><figcaption><b>Costmap of the room.</b> The bands around walls and furniture are the safety margin the planner keeps the robot out of.</figcaption></figure>
+          <figure class="fig fillw"><div class="im dark"><img src="media/amr/rviz-obstacles.jpg" alt="RViz showing the robot model with red LiDAR scan points tracing the walls and objects around it" loading="lazy"></div><figcaption><b>Real-time obstacle detection.</b> Red points are LiDAR returns drawn around the robot model in RViz.</figcaption></figure>
+          <figure class="fig fillw"><div class="im dark"><img src="media/amr/bench-test.jpg" alt="Bench test: LiDAR, Raspberry Pi 5, two geared motors and a breadboard with wiring on a desk, with an occupancy map on the monitor behind" loading="lazy"></div><figcaption><b>First bench test, March 2025.</b> LiDAR, Pi 5 and motors on a desk, with a map already building in RViz.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="amr-nav">
+        <div class="sec-head"><div class="legend"><span class="st sim">Simulation</span></div><h3>Planning routes and avoiding obstacles</h3><p>Navigation was developed and tested in a Gazebo world with a simulated copy of the robot, on a laptop running ROS 2 Humble. A map is built by teleoperation, a goal is set in RViz, and Nav2 drives the robot there. The same stack is what the real robot will run next.</p></div>
+                <div class="vidgrid sim3">
+          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-launch-poster.jpg"><source src="media/amr/sim-launch.mp4" type="video/mp4"></video><figcaption><span><b>Start SLAM.</b> The terminal launches SLAM Toolbox and the map in RViz starts empty.</span></figcaption></figure>
+          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-teleop-map-poster.jpg"><source src="media/amr/sim-teleop-map.mp4" type="video/mp4"></video><figcaption><span><b>Map by driving.</b> The simulated robot is driven with keyboard teleop while the occupancy map fills in.</span></figcaption></figure>
+          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-nav-people-poster.jpg"><source src="media/amr/sim-nav-people.mp4" type="video/mp4"></video><figcaption><span><b>Avoid moving obstacles.</b> When a person walks into the planned path, the robot detects it using the Dynamic Window Approach (DWA) and Dijkstra's algorithm, and automatically takes the next shortest path to the goal.</span></figcaption></figure>
+        </div>
+        <p class="simnote">Screen recordings from 5 April 2025, Gazebo and RViz on ROS 2 Humble.</p>
+<div class="figs sm">
+          <figure class="fig"><div class="im"><img src="media/amr/sim-map.jpg" alt="Full occupancy map of the simulated environment" loading="lazy"></div><figcaption><b>1. Full map.</b> Built by driving the simulated robot around the whole space.</figcaption></figure>
+          <figure class="fig"><div class="im"><img src="media/amr/sim-goal.jpg" alt="Map with a planned path from the robot to a goal point" loading="lazy"></div><figcaption><b>2. Goal set.</b> Nav2 plans a path across the map.</figcaption></figure>
+          <figure class="fig"><div class="im"><img src="media/amr/sim-reached.jpg" alt="RViz navigation panel showing the status reached" loading="lazy"></div><figcaption><b>3. Reached.</b> The feedback status changes to reached at the goal.</figcaption></figure>
+          <figure class="fig"><div class="im"><img src="media/amr/sim-path-before.jpg" alt="Shortest path before a dynamic obstacle appears" loading="lazy"></div><figcaption><b>4. Shortest path.</b> The route before any moving obstacle is seen.</figcaption></figure>
+          <figure class="fig"><div class="im"><img src="media/amr/sim-path-after.jpg" alt="Re-planned path around a dynamic obstacle" loading="lazy"></div><figcaption><b>5. Re-routed.</b> The Dynamic Window Approach bends the path around the obstacle.</figcaption></figure>
+          <figure class="fig"><div class="im"><img src="media/amr/sim-waypoints.jpg" alt="Waypoint following with several poses connected by a path" loading="lazy"></div><figcaption><b>6. Waypoints.</b> The robot visits a list of poses in order.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="amr-data">
+        <div class="sec-head"><div class="legend"><span class="st hw">Real hardware</span></div><h3>What the wheel data says</h3><p>Each motor has an encoder. The Arduino counts the pulses, the Pi turns them into RPM at 10 Hz, and PlotJuggler plots the two channels live. Four runs cover forward, backward, left and right.</p></div>
+
+        <div class="metrics wide">
+          <div class="metric"><b>10 Hz</b><span>RPM messages, spaced 0.1 s apart in the log</span></div>
+          <div class="metric"><b>0.6 RPM</b><span>one encoder count at 1000 CPR and 10 Hz</span></div>
+          <div class="metric"><b>60.03 · 56.57</b><span>left · right RPM over a 10 s full-speed run</span></div>
+          <div class="metric"><b>≈ 5%</b><span>how much faster the left wheel runs</span></div>
+        </div>
+
+        <div class="card chartcard">
+          <h4>Wheel speed in the four runs</h4>
+          <p class="sub">Signed RPM. Above the line the wheel turns forward, below it backward.</p>
+          <div class="lg"><span><i style="background:var(--s1)"></i>Left wheel (encoder_rpm data[0])</span><span><i style="background:var(--s2)"></i>Right wheel (encoder_rpm data[1])</span></div>
+          <div class="chartwrap" id="chartwrap"><svg id="chart" viewBox="0 0 640 340" role="img" aria-label="Grouped bar chart of left and right wheel RPM for forward, backward, turn left and turn right"></svg><div class="tip" id="tip" hidden></div></div>
+          <details class="tbl"><summary>Show the numbers</summary>
+            <table><thead><tr><th>Run</th><th>Left RPM</th><th>Right RPM</th><th>Left faster by</th></tr></thead><tbody id="tbody"></tbody></table>
+          </details>
+          <p class="srcnote">Values are averages read by eye from photos of the PlotJuggler window, so treat them as ±1 RPM. The 10 s calibration figures below are exact.</p>
+        </div>
+
+        <div class="finds">
+          <article class="card find"><span class="tag">Passed</span><h4>Direction logic holds</h4><p>In every run the signs match differential-drive motion. Both wheels are positive going forward and negative going backward, and they have opposite signs when turning.</p></article>
+          <article class="card find"><span class="tag">Found</span><h4>The left wheel is faster</h4><p>At the same command it ran about 5% faster in the forward and turn runs (roughly 66 against 63 RPM), and 5.8% faster in the 10 s calibration. Two separate tests agree, so it is the motor and not noise. Without a speed loop per wheel the robot would curve right on a straight drive.</p></article>
+          <article class="card find"><span class="tag">Found</span><h4>The ripple is mostly counting</h4><p>At 10 Hz and 1000 CPR, one count moves the reading by 0.6 RPM. The 1 to 2 RPM zig-zag in the straight runs is two or three counts. A 3 to 5 sample moving average would hide it at the cost of 0.3 to 0.5 s of lag.</p></article>
+          <article class="card find"><span class="tag">To chase</span><h4>A shared dip at turn onset</h4><p>In both turn runs the two wheels fall to about 33 RPM, roughly half speed, at the same instant for one or two samples. One noisy channel could not hit both wheels, so the cause is upstream: a step in the teleop command or the supply sagging as the motors reverse. Logging battery voltage and the velocity command next to the RPM will show which.</p></article>
+        </div>
+
+        <div class="sec-head" style="margin-top:2.4rem;margin-bottom:1rem"><h3 style="font-size:1.4rem">The plots</h3></div>
+        <div class="tabs" role="tablist" aria-label="PlotJuggler run">
+          <button class="tab" role="tab" id="tab-forward" aria-selected="true" aria-controls="plotpanel" data-run="forward" type="button">Forward</button>
+          <button class="tab" role="tab" id="tab-backward" aria-selected="false" aria-controls="plotpanel" data-run="backward" type="button">Backward</button>
+          <button class="tab" role="tab" id="tab-left" aria-selected="false" aria-controls="plotpanel" data-run="left" type="button">Turn left</button>
+          <button class="tab" role="tab" id="tab-right" aria-selected="false" aria-controls="plotpanel" data-run="right" type="button">Turn right</button>
+        </div>
+        <div class="plotview" id="plotpanel" role="tabpanel" aria-labelledby="tab-forward">
+          <figure><img id="plotimg" src="media/amr/plot-forward.jpg" alt="PlotJuggler plot of both wheel RPM channels while driving forward"></figure>
+          <div class="plotnote"><h4 id="plottitle">Forward</h4><p id="plottext"></p></div>
+        </div>
+
+        <div class="sec-head" style="margin-top:2.4rem;margin-bottom:1rem"><h3 style="font-size:1.4rem">Calibration run</h3><p>Both motors at full speed for 10 seconds, counting encoder pulses on the Arduino.</p></div>
+        <pre class="calc">RPM = counts ÷ CPR ÷ minutes        CPR = 1000, time = 10 s = 1/6 min
+
+  Left    10,005 ÷ 1,000 ÷ (1/6) = 60.03 RPM
+  Right    9,428 ÷ 1,000 ÷ (1/6) = 56.57 RPM</pre>
+
+        <div class="vidgrid" style="margin-top:2rem">
+          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/teleop-poster.jpg"><source src="media/amr/teleop.mp4" type="video/mp4"></video><figcaption><span><b>Teleop with live RPM.</b> Keyboard drive on the bench while the terminal prints left and right RPM. 54 seconds.</span></figcaption></figure>
+          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/encoder-poster.jpg"><source src="media/amr/encoder.mp4" type="video/mp4"></video><figcaption><span><b>Encoder data analysis.</b> PlotJuggler tracking both wheels as the motors change direction. 90 seconds.</span></figcaption></figure>
+        </div>
+      </section>
+
+      <section id="amr-next">
+        <div class="sec-head"><div class="legend"><span class="st next">Next step</span></div><h3>Where it goes from here</h3></div>
+        <div class="twocol">
+          <div class="card"><h3>Next on the bench</h3>
+            <ul class="checklist">
+              <li>Run the Nav2 goal and waypoint tests on the real robot, using the room map already built.</li>
+              <li>Give each wheel its own speed loop with a feed-forward term to cancel the 5% left bias.</li>
+              <li>Port the Nav2 parameter files from the Humble simulation to Jazzy on the Pi.</li>
+              <li>Smooth the RPM signal with a short moving average.</li>
+              <li>Log battery voltage and the velocity command to find the turn-onset dip.</li>
+            </ul></div>
+          <div class="card"><h3>From the project report</h3>
+            <ul class="checklist">
+              <li>A gripper or manipulator for pick-up and delivery.</li>
+              <li>RGB-D camera or ultrasonic sensors alongside the LiDAR.</li>
+              <li>Battery management with automatic docking and charging.</li>
+              <li>Several robots sharing tasks, plus a phone app, voice commands and cloud monitoring.</li>
+            </ul></div>
+        </div>
+        <div class="card credits" style="margin-top:1.2rem">
+          <span><b>Team:</b> S B Vikash Shankar and Sar Fredrick Rajaraj V</span>
+          <span><b>Guide:</b> Dr. T. Mohanraj, Associate Professor, Department of Mechanical Engineering</span>
+          <span><b>Institution:</b> Amrita School of Engineering, Coimbatore · B.Tech Automation and Robotics · Project Report Phase II, April 2025</span>
+        </div>
+      </section>
+      </div>
+    </details>
+
+
+    <div class="started">
+      <p class="eyebrow">Where it all started</p>
+      <h2>Two summers at a robotics maker lab</h2>
+      <p>In May 2019, at 15, I finished the Ranger and Electro-blocks robotics courses at SP Robotics Maker Lab in Coimbatore. Both ended with Master certificates.</p>
+    </div>
+
+    <article class="proj">
+      <div class="pic"><video controls preload="none" playsinline poster="media/ranger-poster.jpg"><source src="media/ranger-robot.mp4" type="video/mp4"></video></div>
+      <div class="txt">
+        <span class="tag">Ranger course · 2019</span>
+        <h3>The agriculture robot</h3>
+        <p>A four-wheeled robot that prepares a bed of soil. A front leveller smooths the ground and a servo-driven gripper uses its fingers to cut furrows. The kit was provided; I assembled the robot myself and programmed it with block-based programming, since I didn't know how to code yet.</p>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="pic"><video controls preload="none" playsinline poster="media/sensor-poster.jpg"><source src="media/sensor-model.mp4" type="video/mp4"></video></div>
+      <div class="txt">
+        <span class="tag">Electro-blocks course · May 2019</span>
+        <h3>Water level indicator</h3>
+        <p>A foam-board tank model that shows how full it is. Sensor modules sit at set heights and drive LEDs and a buzzer as the level rises, presented live. My first brush with wiring logic to the real world.</p>
+      </div>
+    </article>
+  </main>
+
+  <!-- RESEARCH -->
+  <main class="view" id="v-research" hidden>
+    <div class="vhead"><p class="eyebrow">Research</p><h2>A review that ended in a framework</h2></div>
+    <div class="paper">
+      <figure>
+        <img src="media/sos-framework.jpg" alt="Layered diagram of the proposed SoS framework: user, perception, network and processing, application and response, and security and data management layers" loading="lazy">
+        <figcaption>Figure 4 from the paper: the proposed SoS framework (CC BY 4.0).</figcaption>
+      </figure>
+      <div class="txt">
+        <h3>Towards Intelligent Safety: A Systematic Review on Assault Detection and Technologies</h3>
+        <p class="authors">Vikash Shankar Shyam Sundar Bhuvaneswari and Mohanraj Thangamuthu · Amrita School of Engineering, Coimbatore</p>
+        <div class="badges"><span class="badge">Sensors 25(13), 3985</span><span class="badge">Published 26 June 2025</span><span class="badge">Open access</span></div>
+        <p class="pfacts">A systematic review of 74 sources from 2015 to 2024, across 5 technology areas. Journal Impact Factor 3.5 (2024 JCR).</p>
+        <ul class="points">
+          <li><b>The problem</b><span>Safety apps and wearables for preventing assault are held back by false alarms, cost, patchy network coverage and privacy risks.</span></li>
+          <li><b>The review</b><span>We compared systems in personal safety, attack prevention, GIS, wearables and mobile apps on performance, power use and cost.</span></li>
+          <li><b>The proposal</b><span>A five-layer SoS framework that joins wearable sensors, AI distress detection, edge and cloud processing, GIS tracking and encrypted alerts. It is a conceptual design, not a built prototype.</span></li>
+        </ul>
+        <p class="mypart"><b>My part:</b> shared conceptualisation, data curation, the first draft and the visualisations.</p>
+        <div><a class="btn" href="https://doi.org/10.3390/s25133985" target="_blank" rel="noopener">Read the paper online</a></div>
+      </div>
+    
+    </div>
+  </main>
+
+  <!-- CERTIFICATION -->
+  <main class="view" id="v-certification" hidden>
+    <div class="vhead"><p class="eyebrow">Certification</p><h2>A path, 2019 to 2024</h2><p>Newest first.</p></div>
+    <div class="certs">
+      <section class="cgroup"><div class="ring"><span>2024</span></div><div class="citems">
+        <div class="citem"><b>Email Writing Skills</b><span>Infosys Springboard · 16 Feb 2024</span></div>
+        <div class="citem"><b>Computer Vision Onramp</b><span>MathWorks · 29 Jan 2024</span><button type="button" class="vlink" data-name="computer-vision-onramp" data-title="Computer Vision Onramp">View certificate →</button></div>
+        <div class="citem"><b>Simulink Onramp</b><span>MathWorks · 29 Jan 2024</span><button type="button" class="vlink" data-name="simulink-onramp" data-title="Simulink Onramp">View certificate →</button></div>
+      </div></section>
+      <section class="cgroup"><div class="ring"><span>2023</span></div><div class="citems">
+        <div class="citem"><b>LabVIEW Proficiency Certification</b><span>Corporate and Industry Relations, Amrita Vishwa Vidyapeetham · Feb – Jun 2023</span><button type="button" class="vlink" data-name="labview" data-title="LabVIEW Proficiency Certification">View certificate →</button></div>
+      </div></section>
+      <section class="cgroup"><div class="ring"><span>2022</span></div><div class="citems">
+        <div class="citem"><b>Cybersecurity Essentials</b><span>Cisco Networking Academy · 9 May 2022</span><button type="button" class="vlink" data-name="cisco-cybersecurity-essentials" data-title="Cybersecurity Essentials">View certificate →</button></div>
+        <div class="citem"><b>Introduction to Packet Tracer</b><span>Cisco Networking Academy · 7 May 2022</span><button type="button" class="vlink" data-name="cisco-packet-tracer" data-title="Introduction to Packet Tracer">View certificate →</button></div>
+        <div class="citem"><b>Introduction to Cybersecurity</b><span>Cisco Networking Academy · 5 May 2022</span><button type="button" class="vlink" data-name="cisco-intro-cybersecurity" data-title="Introduction to Cybersecurity">View certificate →</button></div>
+      </div></section>
+      <section class="cgroup"><div class="ring"><span>2019</span></div><div class="citems">
+        <div class="citem"><b>Ranger in Robotics: Master Certificate (Gold)</b><span>SP Robotics Maker Lab · 31 May 2019</span><button type="button" class="vlink" data-name="ranger-master" data-title="Ranger in Robotics: Master Certificate (Gold)">View certificate →</button></div>
+        <div class="citem"><b>Ranger in Robotics: Certificate of Completion</b><span>SP Robotics Maker Lab · 24 May 2019</span><button type="button" class="vlink" data-name="ranger-completion" data-title="Ranger in Robotics: Certificate of Completion">View certificate →</button></div>
+        <div class="citem"><b>Electro-blocks in Robotics: Master Certificate (Gold)</b><span>SP Robotics Maker Lab · 19 May 2019</span><button type="button" class="vlink" data-name="electro-blocks-master" data-title="Electro-blocks in Robotics: Master Certificate (Gold)">View certificate →</button></div>
+        <div class="citem"><b>Electro-blocks in Robotics: Certificate of Completion</b><span>SP Robotics Maker Lab · 15 May 2019</span><button type="button" class="vlink" data-name="electro-blocks-completion" data-title="Electro-blocks in Robotics: Certificate of Completion">View certificate →</button></div>
+      </div></section>
+    </div>
+  </main>
+
+  <!-- RESUME -->
+  <main class="view" id="v-resume" hidden>
+    <div class="vhead"><p class="eyebrow">Resume</p><h2>Two pages, everything in one place</h2><p>Download the PDF or preview both pages here.</p></div>
+    <div class="resume-top">
+      <a class="btn" id="dl" href="media/Vikash_Shankar_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
+      <button class="btn ghost" id="rprev" type="button">Preview resume</button>
+      <span class="status" id="dlstatus" role="status"></span>
+    </div>
+    <div class="card connect">
+      <div><p class="eyebrow">Connect</p><h3 style="margin-top:0.5rem">Say hello</h3></div>
+      <div class="mailrow">
+        <span class="mail" id="email">vikashshankarsb@gmail.com</span>
+        <button class="btn ghost" id="copy" type="button">Copy email</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbt">
+  <div class="lb-card">
+    <div class="lb-bar"><b id="lbt">Certificate</b><span><a class="btn ghost" id="lbdl" href="#" download>Download PDF</a><button class="btn ghost lb-x" id="lbx" type="button" aria-label="Close">✕</button></span></div>
+    <div class="lb-body"><img id="lbimg" alt=""><img id="lbimg2" alt="" hidden></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var names = ['home','experience','projects','research','certification','resume'];
+  var pills = document.querySelectorAll('header .pill');
+  function route() {
+    var id = (location.hash || '').replace('#', '');
+    var wantCase = id === 'amr';
+    if (wantCase) id = 'projects';
+    if (names.indexOf(id) < 0) id = 'home';
+    names.forEach(function (n) { document.getElementById('v-' + n).hidden = (n !== id); });
+    pills.forEach(function (p) {
+      if (p.getAttribute('href') === '#' + id) p.setAttribute('aria-current', 'page'); else p.removeAttribute('aria-current');
+    });
+    var cs = document.getElementById('case'); if (wantCase && cs) { cs.open = true; syncCase(); }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* case study toggle */
+  var caseEl = document.getElementById('case'), caseBtn = document.getElementById('casebtn');
+  function syncCase() { if (!caseEl || !caseBtn) return; caseBtn.textContent = caseEl.open ? 'Close the case study' : 'Open the case study'; caseBtn.setAttribute('aria-expanded', caseEl.open ? 'true' : 'false'); }
+  caseBtn.addEventListener('click', function () {
+    caseEl.open = !caseEl.open; syncCase();
+    if (caseEl.open) caseEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  caseEl.addEventListener('toggle', syncCase);
+  syncCase();
+
+  /* email copy */
+  var copy = document.getElementById('copy'), email = document.getElementById('email');
+  function select() { var r = document.createRange(); r.selectNodeContents(email); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  copy.addEventListener('click', function () {
+    var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy email'; }, 1800); };
+    try { navigator.clipboard.writeText(email.textContent.trim()).then(done, function () { select(); copy.textContent = 'Selected, press copy'; }); }
+    catch (e) { select(); copy.textContent = 'Selected, press copy'; }
+  });
+
+  /* resume download */
+  var dl = document.getElementById('dl'), st = document.getElementById('dlstatus'), dls = null;
+  try {
+    if (window.claude && window.claude.use) {
+      window.claude.use('downloads').then(function (d) { dls = d; }, function () {});
+    }
+  } catch (e) {}
+  dl.addEventListener('click', function (e) {
+    if (!dls) return; /* fall back to opening the PDF in a new tab */
+    e.preventDefault();
+    st.textContent = 'Preparing…';
+    fetch('media/Vikash_Shankar_Resume.pdf').then(function (r) { return r.blob(); }).then(function (b) {
+      return dls.save({ filename: 'Vikash_Shankar_Resume.pdf', data: b });
+    }).then(function () { st.textContent = 'Saved.'; }, function (err) {
+      st.textContent = (err && err.code === 'declined') ? '' : 'Could not save here. Opening the PDF instead.';
+      if (!err || err.code !== 'declined') window.open('media/Vikash_Shankar_Resume.pdf', '_blank');
+    });
+  });
+  /* certificate pop-up */
+  var lb = document.getElementById('lb'), lbimg2 = document.getElementById('lbimg2'), curPdf = '', lbimg = document.getElementById('lbimg'), lbt = document.getElementById('lbt'), lbdl = document.getElementById('lbdl'), lbx = document.getElementById('lbx'), lastBtn = null, curName = '';
+  function closeLb() { lb.hidden = true; lbimg.removeAttribute('src'); lbimg2.removeAttribute('src'); lbimg2.hidden = true; if (lastBtn) lastBtn.focus(); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.vlink') : null;
+    if (!b) return;
+    lastBtn = b; curName = b.getAttribute('data-name');
+    lbt.textContent = b.getAttribute('data-title');
+    lbimg.alt = b.getAttribute('data-title') + ' certificate';
+    lbimg2.hidden = true; lbimg2.removeAttribute('src');
+    curPdf = 'media/certs/' + curName + '.pdf';
+    lbimg.src = 'media/certs/' + curName + '.jpg';
+    lbdl.href = curPdf;
+    lbdl.setAttribute('download', curName + '.pdf');
+    lb.hidden = false; lbx.focus();
+  });
+  document.getElementById('rprev').addEventListener('click', function () {
+    lastBtn = this; curName = 'Vikash_Shankar_Resume'; curPdf = 'media/Vikash_Shankar_Resume.pdf';
+    lbt.textContent = 'Resume';
+    lbimg.alt = 'Resume page 1: summary, work experience and internship'; lbimg.src = 'media/resume-1.jpg';
+    lbimg2.alt = 'Resume page 2: skills, projects, publication, education and certifications'; lbimg2.src = 'media/resume-2.jpg'; lbimg2.hidden = false;
+    lbdl.href = curPdf; lbdl.setAttribute('download', curName + '.pdf');
+    lb.hidden = false; lbx.focus();
+  });
+  function openPoster() {
+    lastBtn = document.getElementById('pview'); curName = 'AMR_project_poster'; curPdf = 'media/amr/poster.pdf';
+    lbt.textContent = 'Project poster';
+    lbimg2.hidden = true; lbimg2.removeAttribute('src');
+    lbimg.alt = 'A3 project poster: Autonomous Mobile Robot for Resource Handling in Controlled Indoor Environments'; lbimg.src = 'media/amr/poster.jpg';
+    lbdl.href = curPdf; lbdl.setAttribute('download', curName + '.pdf');
+    lb.hidden = false; lbx.focus();
+  }
+  document.getElementById('pview').addEventListener('click', openPoster);
+  document.getElementById('pthumb').addEventListener('click', openPoster);
+  lbx.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+  lbdl.addEventListener('click', function (e) {
+    if (!dls) return;
+    e.preventDefault();
+    fetch(curPdf).then(function (r) { return r.blob(); }).then(function (b) {
+      return dls.save({ filename: curName + '.pdf', data: b });
+    }).catch(function () {});
+  });
+
+  /* ---- AMR page: jump links, plot tabs, wheel-speed chart ---- */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'), function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.getAttribute('data-jump'));
+      if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  var runs = {
+    forward: { title: 'Forward', img: 'media/amr/plot-forward.jpg', alt: 'PlotJuggler plot of both wheel RPM channels while driving forward', text: 'Both channels are positive. The left wheel (blue) sits near 66 RPM and the right wheel (red) near 63 RPM, so the left runs about 5% faster. The saw-tooth is one or two encoder counts at 10 Hz.' },
+    backward: { title: 'Backward', img: 'media/amr/plot-backward.jpg', alt: 'PlotJuggler plot of both wheel RPM channels while driving backward', text: 'Both channels are negative, around -64 for the left wheel and -63 for the right. The gap is smaller in reverse, about 2%.' },
+    left: { title: 'Turn left', img: 'media/amr/plot-left.jpg', alt: 'PlotJuggler plot of both wheel RPM channels while turning left', text: 'The left wheel reverses (about -64 RPM) while the right wheel drives forward (about +62). Near the middle of the window both wheels drop to roughly half speed for a moment, then recover.' },
+    right: { title: 'Turn right', img: 'media/amr/plot-right.jpg', alt: 'PlotJuggler plot of both wheel RPM channels while turning right', text: 'The left wheel drives forward (about +66 RPM) while the right wheel reverses (about -63). The same brief drop to roughly half speed shows up on both wheels at once.' }
+  };
+  var tabs = document.querySelectorAll('.tab'), pimg = document.getElementById('plotimg'), ptitle = document.getElementById('plottitle'), ptext = document.getElementById('plottext'), ppanel = document.getElementById('plotpanel');
+  function showRun(k) {
+    var r = runs[k]; if (!r) return;
+    pimg.src = r.img; pimg.alt = r.alt; ptitle.textContent = r.title; ptext.textContent = r.text;
+    ppanel.setAttribute('aria-labelledby', 'tab-' + k);
+    Array.prototype.forEach.call(tabs, function (t) { t.setAttribute('aria-selected', t.getAttribute('data-run') === k ? 'true' : 'false'); });
+  }
+  Array.prototype.forEach.call(tabs, function (t, i) {
+    t.addEventListener('click', function () { showRun(t.getAttribute('data-run')); });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (n === null) return;
+      n = (n + tabs.length) % tabs.length; tabs[n].focus(); showRun(tabs[n].getAttribute('data-run')); e.preventDefault();
+    });
+  });
+  showRun('forward');
+
+  var cdata = [
+    { name: 'Forward', l: 66.0, r: 62.8 },
+    { name: 'Backward', l: -64.4, r: -63.3 },
+    { name: 'Turn left', l: -64.5, r: 61.5 },
+    { name: 'Turn right', l: 66.0, r: -63.0 }
+  ];
+  (function drawChart() {
+    var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('chart'), wrap = document.getElementById('chartwrap'), tip = document.getElementById('tip');
+    if (!svg) return;
+    var L = 52, R = 628, T = 24, B = 296, MIN = -80, MAX = 80, W = 640;
+    function y(v) { return T + (MAX - v) * (B - T) / (MAX - MIN); }
+    function el(n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+    [-80, -40, 0, 40, 80].forEach(function (v) {
+      el('line', { x1: L, x2: R, y1: y(v), y2: y(v), 'class': v === 0 ? 'zl' : 'gl' });
+      el('text', { x: L - 8, y: y(v) + 4, 'class': 'tk', 'text-anchor': 'end' }, (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v));
+    });
+    el('text', { x: L - 8, y: 12, 'class': 'tk', 'text-anchor': 'end' }, 'RPM');
+    var gw = (R - L) / cdata.length, bw = 46, gap = 6, z = y(0), rr = 4;
+    function barPath(x, v) {
+      var top = v >= 0 ? y(v) : z, bot = v >= 0 ? z : y(v), h = bot - top;
+      if (v >= 0) return 'M' + x + ' ' + bot + 'V' + (top + rr) + 'Q' + x + ' ' + top + ' ' + (x + rr) + ' ' + top + 'H' + (x + bw - rr) + 'Q' + (x + bw) + ' ' + top + ' ' + (x + bw) + ' ' + (top + rr) + 'V' + bot + 'Z';
+      return 'M' + x + ' ' + top + 'V' + (bot - rr) + 'Q' + x + ' ' + bot + ' ' + (x + rr) + ' ' + bot + 'H' + (x + bw - rr) + 'Q' + (x + bw) + ' ' + bot + ' ' + (x + bw) + ' ' + (bot - rr) + 'V' + top + 'Z';
+    }
+    function fmt(v) { return (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1); }
+    var tb = document.getElementById('tbody');
+    cdata.forEach(function (d, i) {
+      var cx = L + gw * i + gw / 2;
+      [['l', 'Left wheel', 'var(--s1)', cx - bw - gap / 2], ['r', 'Right wheel', 'var(--s2)', cx + gap / 2]].forEach(function (s) {
+        var v = d[s[0]], x = s[3];
+        var p = el('path', { d: barPath(x, v), fill: s[2], 'class': 'bar', tabindex: '0' });
+        var label = s[1] + ', ' + d.name + ': ' + fmt(v) + ' RPM (approx.)';
+        p.setAttribute('aria-label', label);
+        el('text', { x: x + bw / 2, y: v >= 0 ? y(v) - 6 : y(v) + 15, 'class': 'vl' }, fmt(v));
+        function show() {
+          tip.textContent = label; tip.hidden = false;
+          var sc = svg.getBoundingClientRect().width / W;
+          tip.style.left = ((x + bw / 2) * sc) + 'px';
+          tip.style.top = ((v >= 0 ? y(v) : z) * sc - 22) + 'px';
+        }
+        p.addEventListener('mouseenter', show); p.addEventListener('focus', show);
+        p.addEventListener('mouseleave', function () { tip.hidden = true; }); p.addEventListener('blur', function () { tip.hidden = true; });
+      });
+      el('text', { x: cx, y: 322, 'class': 'cat' }, d.name);
+      var tr = document.createElement('tr');
+      [d.name, fmt(d.l), fmt(d.r), (Math.abs(d.l) / Math.abs(d.r) * 100 - 100).toFixed(1) + '%'].forEach(function (c) { var td = document.createElement('td'); td.textContent = c; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  })();
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---- 3D robot: built from primitives, sized from the engineering drawing (units are cm) ---- */
+(function () {
+  var host = document.getElementById('vz');
+  if (!host || !window.THREE) return;
+  var T = THREE, renderer;
+  try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.setClearColor(0x000000, 0);
+  host.appendChild(renderer.domElement);
+
+  var scene = new T.Scene();
+  var camera = new T.PerspectiveCamera(30, 0.8, 1, 600);
+  scene.add(new T.HemisphereLight(0xffffff, 0xcfc4ae, 0.62));
+  var key = new T.DirectionalLight(0xffffff, 0.72); key.position.set(60, 110, 90); scene.add(key);
+  var fill = new T.DirectionalLight(0xbfd8ff, 0.4); fill.position.set(-90, 40, -60); scene.add(fill);
+
+  var pivot = new T.Group(); scene.add(pivot);
+  var root = new T.Group(); root.position.y = -28; pivot.add(root);
+
+  function mat(c, o) { return new T.MeshStandardMaterial(Object.assign({ color: c, metalness: 0.2, roughness: 0.55 }, o || {})); }
+  function box(w, h, d, m, x, y, z) { var o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x || 0, y || 0, z || 0); return o; }
+  function cyl(rt, rb, h, m, x, y, z, seg) { var o = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg || 40), m); o.position.set(x || 0, y || 0, z || 0); return o; }
+  function V(x, y, z) { return new T.Vector3(x, y, z); }
+
+  var W = 32, D = 35;               /* frame width and depth (drawing: 320 x 350 mm) */
+  var RY = { base: 10.5, mid: 29.5, top: 47 };   /* ring centre heights */
+  var AL = 0x9ba2aa, DK = 0x23282d;
+  var parts = [];
+  function part(tag, ex, build) {
+    var g = new T.Group(); g.userData.tag = tag; g.userData.ex = ex; g.userData.hl = 0;
+    build(g); root.add(g);
+    g.traverse(function (o) { if (o.isMesh) o.userData.part = g; });
+    parts.push(g); return g;
+  }
+  function spread(o, v) { o.userData.base = o.position.clone(); o.userData.sp = v; return o; }
+
+  /* aluminium extrusion ring with corner gussets */
+  function ring(y) {
+    return function (g) {
+      var m = mat(AL, { metalness: 0.45, roughness: 0.42 }), bm = mat(0x6b737b, { metalness: 0.3 });
+      [-1, 1].forEach(function (s) {
+        g.add(box(W - 6, 3, 3, m, 0, y, s * (D / 2 - 1.5)));
+        g.add(box(3, 3, D - 6, m, s * (W / 2 - 1.5), y, 0));
+        [-1, 1].forEach(function (t) { g.add(box(2.4, 2.4, 2.4, bm, t * (W / 2 - 4.6), y - 2.6, s * (D / 2 - 4.6))); });
+      });
+    };
+  }
+  /* acrylic deck with edge lines and black cap screws */
+  function deck(y) {
+    return function (g) {
+      var geo = new T.BoxGeometry(W - 0.4, 0.6, D - 0.4);
+      var m = mat(0xcfe9f2, { transparent: true, opacity: 0.3, roughness: 0.1, metalness: 0, depthWrite: false, side: T.DoubleSide });
+      var o = new T.Mesh(geo, m); o.position.set(0, y, 0); g.add(o);
+      var ln = new T.LineSegments(new T.EdgesGeometry(geo), new T.LineBasicMaterial({ color: 0x5ea3b8, transparent: true, opacity: 0.9 }));
+      ln.position.copy(o.position); g.add(ln);
+      var bm = mat(0x16191c);
+      [[-7, -1], [7, -1], [-7, 1], [7, 1]].forEach(function (p) { g.add(cyl(0.5, 0.5, 0.8, bm, p[0], y + 0.6, p[1] * (D / 2 - 1.5), 12)); });
+      [-1, 1].forEach(function (s) { g.add(cyl(0.5, 0.5, 0.8, bm, s * (W / 2 - 1.5), y + 0.6, 0, 12)); });
+    };
+  }
+
+  /* ---- top to bottom ---- */
+  var lidarHead;
+  part('lidar', V(0, 30, 0), function (g) {
+    var y0 = RY.top + 1.5 + 0.6;
+    g.add(cyl(3.5, 3.5, 3.2, mat(0x1b1e22, { roughness: 0.6 }), 0, y0 + 1.6, 0));
+    lidarHead = new T.Group(); lidarHead.position.set(0, y0 + 3.2 + 1.1, 0);
+    lidarHead.add(cyl(3, 3, 2.2, mat(0x2b3036, { roughness: 0.4 }), 0, 0, 0));
+    lidarHead.add(cyl(3.05, 3.05, 0.5, mat(0x4a525a, { roughness: 0.3 }), 0, 0.2, 0));
+    lidarHead.add(box(1.6, 1.4, 1.4, mat(0x111316), 2.4, 0.5, 0));
+    g.add(lidarHead);
+  });
+  part('deck', V(0, 21, 0), deck(RY.top + 1.5 + 0.3));
+  part('frame', V(0, 13, 0), ring(RY.top));
+  part('deck', V(0, 8, 0), deck(RY.mid + 1.5 + 0.3));
+  part('frame', V(0, 2, 0), ring(RY.mid));
+  part('frame', V(0, 0, 0), function (g) {
+    var m = mat(AL, { metalness: 0.45, roughness: 0.42 });
+    [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sz) {
+      g.add(spread(box(3, 39.5, 3, m, sx * (W / 2 - 1.5), 28.75, sz * (D / 2 - 1.5)), V(sx * 9, 0, sz * 9)));
+    }); });
+  });
+  part('battery', V(-6, 8, 6), function (g) {
+    var y = RY.base + 1.5 + 0.6 + 3.75;
+    g.add(box(15, 7.5, 9.5, mat(0xe4511f, { roughness: 0.5 }), -4, y, 4));
+    g.add(box(11, 0.15, 3, mat(0x1b1b1b), -4, y + 3.8, 4));
+    g.add(box(1.2, 2.2, 3.2, mat(0x15181b), 3.9, y + 1, 4));
+  });
+  part('pi', V(9, 12, -6), function (g) {
+    var y = RY.base + 1.5 + 0.6 + 1.5;
+    g.add(box(8.5, 3, 5.8, mat(0xf2f1ec, { roughness: 0.45 }), 8, y, -9));
+    g.add(box(7.6, 0.25, 5, mat(0xc9343a), 8, y + 1.55, -9));
+    g.add(box(0.3, 1.2, 1.6, mat(0x1b1e22), 12.3, y - 0.2, -10.4));
+    g.add(box(0.3, 1.2, 1.6, mat(0x1b1e22), 12.3, y - 0.2, -7.6));
+  });
+  part('driver', V(10, 9, 8), function (g) {
+    var y = RY.base + 1.5 + 0.6;
+    g.add(box(4.3, 0.2, 4.3, mat(0xb52a2a), 9, y + 0.3, 7));
+    g.add(box(2.2, 2.2, 1.4, mat(0x15181b), 9, y + 1.4, 7));
+    g.add(box(1.1, 1.0, 4, mat(0x1f5fbf), 11.6, y + 0.9, 7));
+    g.add(box(4.6, 0.18, 1.9, mat(0x1a4f8a), 1.5, y + 0.2, -11.5));
+    g.add(box(1.2, 0.3, 1.2, mat(0x15181b), 1.5, y + 0.45, -11.5));
+  });
+  part('deck', V(0, -3, 0), deck(RY.base + 1.5 + 0.3));
+  part('frame', V(0, -8, 0), ring(RY.base));
+
+  /* drive train */
+  var ZD = -9;                     /* drive axle sits toward the rear, as on the real robot */
+  var AX = 7;                      /* axle height: 140 mm wheels sit on the floor */
+  part('motor', V(0, -3, 0), function (g) {
+    var m = mat(0xc3c7cc, { metalness: 0.5, roughness: 0.4 }), dm = mat(0x8e949b, { metalness: 0.5 }), bm = mat(0x16191c);
+    [-1, 1].forEach(function (s) {
+      var u = new T.Group();
+      var body = cyl(1.85, 1.85, 7, m, s * 11.5, AX, 0, 32); body.rotation.z = Math.PI / 2; u.add(body);
+      var gb = cyl(1.9, 1.9, 2.4, dm, s * 14, AX, 0, 32); gb.rotation.z = Math.PI / 2; u.add(gb);
+      var enc = cyl(1.85, 1.85, 0.7, bm, s * 7.6, AX, 0, 32); enc.rotation.z = Math.PI / 2; u.add(enc);
+      u.add(box(0.6, 7, 6.5, mat(0x2b3036), s * 16.7, AX + 1, 0));
+      var sh = cyl(0.4, 0.4, 5, dm, s * 18.2, AX, 0, 16); sh.rotation.z = Math.PI / 2; u.add(sh);
+      u.position.set(0, 0, ZD); u.userData.base = u.position.clone(); u.userData.sp = V(s * 9, 0, 0);
+      g.add(u);
+    });
+  });
+  part('wheel', V(0, 0, 0), function (g) {
+    var tire = mat(0x1d2024, { roughness: 0.85 }), rim = mat(0xa8aeb5, { metalness: 0.3 }), hub = mat(0x6d747b), hole = mat(0x2a2e33);
+    [-1, 1].forEach(function (s) {
+      var u = new T.Group();
+      var t = cyl(7, 7, 3.5, tire, 0, 0, 0, 56); t.rotation.z = Math.PI / 2; u.add(t);
+      var r = cyl(4.8, 4.8, 3.7, rim, 0, 0, 0, 40); r.rotation.z = Math.PI / 2; u.add(r);
+      for (var i = 0; i < 6; i++) {
+        var a = i * Math.PI / 3, h = cyl(0.9, 0.9, 3.8, hole, 0, Math.sin(a) * 3.3, Math.cos(a) * 3.3, 16); h.rotation.z = Math.PI / 2; u.add(h);
+      }
+      var c = cyl(1.3, 1.3, 3.9, hub, 0, 0, 0, 20); c.rotation.z = Math.PI / 2; u.add(c);
+      u.position.set(s * 20.75, AX, ZD); u.userData.base = u.position.clone(); u.userData.sp = V(s * 15, 0, 0);
+      g.add(u);
+    });
+  });
+  part('caster', V(0, 0, 0), function (g) {
+    /* one front caster in the centre: short neck, big wheel (Ø70 mm) */
+    var pm = mat(0x2b3036), sm = mat(0x9aa1a8, { metalness: 0.5 });
+    var u = new T.Group(), z = 14.2, R = 3.6;
+    u.add(box(4.2, 0.4, 4.2, pm, 0, 8.8, z));
+    u.add(cyl(0.8, 0.8, 1.2, sm, 0, 8.0, z, 14));
+    u.add(box(3.0, 0.4, 2.6, pm, 0, 7.4, z));
+    [-1, 1].forEach(function (k) { u.add(box(0.3, 4.2, 2.2, pm, k * 1.3, 5.4, z)); });
+    var w = cyl(R, R, 1.8, mat(0x1d2024, { roughness: 0.85 }), 0, R, z, 40); w.rotation.z = Math.PI / 2; u.add(w);
+    var h = cyl(2.2, 2.2, 1.95, mat(0xa8aeb5, { metalness: 0.3 }), 0, R, z, 28); h.rotation.z = Math.PI / 2; u.add(h);
+    u.userData.base = u.position.clone(); u.userData.sp = V(0, -10, 8);
+    g.add(u);
+  });
+
+  /* soft floor shadow */
+  var sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  var sx = sc.getContext('2d'), gr = sx.createRadialGradient(64, 64, 4, 64, 64, 62);
+  gr.addColorStop(0, 'rgba(20,28,40,0.30)'); gr.addColorStop(1, 'rgba(20,28,40,0)');
+  sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
+  var shadow = new T.Mesh(new T.PlaneGeometry(70, 70), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.05; root.add(shadow);
+
+  /* ---- state ---- */
+  var info = {
+    lidar: ['LiDAR', 'RPLiDAR A1, a 360° scan from the centre of the roof.'],
+    deck: ['Acrylic decks', 'Roof, payload shelf and electronics base.'],
+    frame: ['Aluminium frame', 'Extrusion rings and corner posts, sized around a 300 × 300 × 150 mm payload.'],
+    battery: ['Battery', 'The orange battery pack, sitting on the base deck.'],
+    pi: ['Raspberry Pi 5', 'Runs ROS 2 Jazzy for SLAM, Nav2 and the motor node.'],
+    driver: ['Arduino Nano and L298N', 'PWM, direction and encoder counting for the two motors.'],
+    motor: ['Gear motors', 'Two DC gear motors with encoders, 1000 counts per revolution.'],
+    wheel: ['Drive wheels', 'Ø140 mm wheels, differential drive.'],
+    caster: ['Front caster', 'A single caster at the front keeps the base level while the drive wheels steer.']
+  };
+  var order = ['lidar', 'deck', 'frame', 'battery', 'pi', 'driver', 'motor', 'wheel', 'caster'];
+  var shortName = { lidar: 'LiDAR', deck: 'Acrylic deck', frame: 'Aluminium frame', battery: 'Battery', pi: 'Raspberry Pi 5', driver: 'Driver board', motor: 'Gear motor', wheel: 'Drive wheel', caster: 'Caster' };
+  var BASE_PITCH = 0.22, userYaw = 0, userPitch = 0, sel = null, clk = 0, pauseUntil = 0, nowS = 0;
+  var descEl = document.getElementById('vzdesc'), noteEl = document.getElementById('vznote');
+  if (noteEl) noteEl.hidden = false;
+  host.classList.add('live');
+
+  /* timeline, played once: facing front for 2 s, comes apart, then rebuilds. Turning is by mouse or finger only. */
+  var A = 2, B = A + 1.9, C = B + 2.2, Dd = C + 1.9, END = Dd;
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function timeline(c) {
+    var e = c < A ? 0 : c < B ? ease((c - A) / (B - A)) : c < C ? 1 : c < Dd ? 1 - ease((c - C) / (Dd - C)) : 0;
+    return { e: e, yaw: 0 };
+  }
+
+  /* name tags with leader lines */
+  var NS = 'http://www.w3.org/2000/svg', ov = document.createElementNS(NS, 'svg'); ov.setAttribute('class', 'vzov'); host.appendChild(ov);
+  var labBox = document.createElement('div'); labBox.className = 'vzlabs'; host.appendChild(labBox);
+  function repObj(tag) {
+    var g = parts.filter(function (q) { return q.userData.tag === tag; })[0];
+    return (tag === 'motor' || tag === 'wheel') ? g.children[1] : (tag === 'caster' ? g.children[0] : g);
+  }
+  var labs = order.map(function (tag) {
+    var el = document.createElement('div'); el.className = 'vzlab'; el.textContent = shortName[tag]; labBox.appendChild(el);
+    var ln = document.createElementNS(NS, 'line'), dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '3'); ov.appendChild(ln); ov.appendChild(dot);
+    return { tag: tag, obj: repObj(tag), el: el, ln: ln, dot: dot, box: new T.Box3(), c: new T.Vector3(), w: 0, op: 0 };
+  });
+  function placeLabels(e) {
+    var opE = Math.max(0, Math.min(1, (e - 0.55) / 0.35)), sides = { l: [], r: [] };
+    labs.forEach(function (L) {
+      L.op = L.tag === sel ? 1 : opE;
+      var vis = L.op > 0.01;
+      L.el.style.visibility = vis ? 'visible' : 'hidden'; L.ln.style.display = L.dot.style.display = vis ? '' : 'none';
+      if (!vis) return;
+      L.el.style.opacity = L.op; L.ln.style.opacity = 0.75 * L.op; L.dot.style.opacity = L.op;
+      L.box.setFromObject(L.obj); L.box.getCenter(L.c); L.c.project(camera);
+      L.x = (L.c.x * 0.5 + 0.5) * cw; L.y = (-L.c.y * 0.5 + 0.5) * ch;
+      if (!L.w) L.w = L.el.offsetWidth;
+      (L.x < cw / 2 ? sides.l : sides.r).push(L);
+    });
+    ['l', 'r'].forEach(function (k) {
+      var prev = 6;
+      sides[k].sort(function (a, b) { return a.y - b.y; }).forEach(function (L) {
+        L.ly = Math.max(L.y, prev + 11); prev = L.ly + 12;
+        L.ex = k === 'l' ? 8 + L.w : cw - 8 - L.w;
+        L.el.style.top = (L.ly - 11) + 'px'; L.el.style.left = k === 'l' ? '8px' : 'auto'; L.el.style.right = k === 'r' ? '8px' : 'auto';
+        L.el.style.transformOrigin = k === 'l' ? 'left center' : 'right center';
+        L.ln.setAttribute('x1', L.ex); L.ln.setAttribute('y1', L.ly); L.ln.setAttribute('x2', L.x); L.ln.setAttribute('y2', L.y);
+        L.dot.setAttribute('cx', L.x); L.dot.setAttribute('cy', L.y);
+      });
+    });
+  }
+  function setSel(tag) {
+    sel = tag;
+    labs.forEach(function (L) { L.el.classList.remove('pop'); });
+    if (sel) {
+      var L = labs.filter(function (q) { return q.tag === sel; })[0];
+      void L.el.offsetWidth; L.el.classList.add('pop');
+      descEl.innerHTML = ''; var b = document.createElement('b'); b.textContent = info[sel][0] + '. '; descEl.appendChild(b); descEl.appendChild(document.createTextNode(info[sel][1])); descEl.hidden = false;
+    } else { descEl.textContent = ''; descEl.hidden = true; }
+  }
+  setSel(null);
+
+  /* drag to turn, tap a part to name it; the show pauses while the viewer is handling it */
+  var rc = new T.Raycaster(), ndc = new T.Vector2(), down = null;
+  host.addEventListener('pointerdown', function (e) {
+    down = { x: e.clientX, y: e.clientY, t: e.pointerType, moved: 0 };
+    pauseUntil = nowS + 1e6; host.classList.add('drag');
+    try { host.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  host.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y; down.x = e.clientX; down.y = e.clientY;
+    down.moved += Math.abs(dx) + Math.abs(dy);
+    userYaw += dx * 0.009;
+    if (down.t !== 'touch') userPitch = Math.max(-0.35, Math.min(0.6, userPitch + dy * 0.006));
+  });
+  function up(e) {
+    if (!down) return;
+    var tap = down.moved < 5; down = null; host.classList.remove('drag');
+    pauseUntil = nowS + (tap ? 4 : 2.5);
+    if (e.type !== 'pointerup' || !tap) return;
+    var r = renderer.domElement.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    rc.setFromCamera(ndc, camera);
+    var hits = rc.intersectObjects(root.children, true).filter(function (h) { return h.object.userData.part; });
+    if (!hits.length) { setSel(null); return; }
+    var solid = hits.filter(function (h) { return !h.object.material.transparent; });
+    var tag = (solid[0] || hits[0]).object.userData.part.userData.tag;
+    setSel(tag === sel ? null : tag);
+  }
+  host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
+
+  /* ---- render loop, only while on screen ---- */
+  var cw = 0, ch = 0, last = 0, raf = 0, visible = false;
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; nowS = now / 1000;
+    var w = host.clientWidth, h = host.clientHeight;
+    if (w && (w !== cw || h !== ch)) { cw = w; ch = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    if (!cw) return;
+    if (!reduce && nowS > pauseUntil) {
+      clk = Math.min(END, clk + dt);
+    }
+    var st = timeline(clk), e = st.e;
+    pivot.rotation.set(BASE_PITCH + userPitch, st.yaw + userYaw, 0, 'YXZ');
+    parts.forEach(function (g) {
+      g.position.copy(g.userData.ex).multiplyScalar(e);
+      g.children.forEach(function (c) { if (c.userData.sp) c.position.copy(c.userData.base).addScaledVector(c.userData.sp, e); });
+      var tg = g.userData.tag === sel ? 1 : 0; g.userData.hl += (tg - g.userData.hl) * Math.min(1, dt * 9);
+      g.traverse(function (o) {
+        if (o.isMesh && o.material.emissive) { o.material.emissive.setHex(0x0e8f8a); o.material.emissiveIntensity = g.userData.hl * 0.75; }
+      });
+    });
+    lidarHead.rotation.y += dt * 5;
+    shadow.scale.setScalar(1 + 0.25 * e);
+    camera.position.set(0, 0, 172 + 62 * e);
+    camera.lookAt(0, 7 * e, 0);
+    renderer.render(scene, camera);
+    placeLabels(e);
+  }
+  function start() { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { var v = en[0].isIntersecting; if (v && !visible) { clk = 0; pauseUntil = 0; } visible = v; v ? start() : stop(); }, { threshold: 0.05 }).observe(host);
+  } else { visible = true; start(); }
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+})();
+</script>
+
+</body></html>
