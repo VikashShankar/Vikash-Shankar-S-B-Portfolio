@@ -748,6 +748,16 @@ details.case > summary, details.case[open] > summary { display: none; }
 @media (max-width: 520px) { #amr-map .figs.sm.four { grid-template-columns: minmax(0, 1fr); } }
 .figs.simone { margin-inline: auto; text-align: center; }
 .figs.simone figcaption { text-align: center; }
+
+#case .sec-head { max-width: none; }
+#case .sec-head p { max-width: 100ch; }
+#case .sec-head h3 { max-width: 30ch; }
+#case .sec-head + p, #amr-data > p { max-width: 100ch; }
+
+#case .sec-head { gap: 0.8rem; margin-bottom: 1.8rem; }
+#case .sec-head p:not(.eyebrow) { font-size: 1.12rem; line-height: 1.7; color: var(--ink); opacity: .82; max-width: 78ch; padding-left: 1.1rem; border-left: 3px solid var(--accent, #0f766e); }
+#case .sec-head p.eyebrow { padding-left: 0; border-left: 0; font-size: .78rem; opacity: 1; color: var(--muted); }
+@media (max-width: 760px) { #case .sec-head p:not(.eyebrow) { font-size: 1.02rem; padding-left: .85rem; } }
 </style>
 
 
@@ -955,38 +965,6 @@ CPR = 1000, time = 10 s = 1/6 min
         </div>
       </section>
 
-      <section id="amr-map">
-        <div class="sec-head"><div class="legend"><span class="st hw">Real hardware</span></div><h3>Mapping a real room in real time</h3><p>Using SLAM (Simultaneous Localization and Mapping), the robot mapped the room while it was driven by keyboard. The recording shows the live map in RViz: white is free space, black is an obstacle, grey is unmapped, and the red dots are the laser scan.</p></div>
-        <div class="figs one mapvid">
-          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/mapping-poster.jpg"><source src="media/amr/mapping.mp4" type="video/mp4"></video><figcaption><span><b>Real-time environment mapping.</b> RViz on the Pi as the robot is driven around the room.</span></figcaption></figure>
-        </div>
-        <div class="figs sm four" style="margin-top:1rem">
-          <figure class="fig fillw"><div class="im dark"><img decoding="async" src="media/amr/map-built.jpg" alt="RViz top-down view of the finished occupancy map: light free space, black walls and obstacles, dark grey unmapped areas, red laser points and the robot model" loading="lazy"></div><figcaption><b>The finished map.</b> Free space is light, obstacles are black, unmapped areas are dark grey, and the red dots are the laser scan.</figcaption></figure>
-          <figure class="fig fillw"><div class="im dark"><img decoding="async" src="media/amr/room.jpg" alt="The test room: a plain room with a steel bed, a plastic chair and a window, with the robot standing on the tiled floor" loading="lazy"></div><figcaption><b>The test room.</b> A hostel room with a bed frame, a chair and a barred window. These are the obstacles the map has to pick up.</figcaption></figure>
-          <figure class="fig fillw"><div class="im dark"><img decoding="async" src="media/amr/rviz-obstacles.jpg" alt="RViz showing the robot model with red LiDAR scan points tracing the walls and objects around it" loading="lazy"></div><figcaption><b>Real-time obstacle detection.</b> Red points are LiDAR returns drawn around the robot model in RViz.</figcaption></figure>
-          <figure class="fig"><div class="im dark"><img decoding="async" src="media/amr/costmap.jpg" alt="Costmap of the room: thick bands around the walls and furniture with the robot at the centre" loading="lazy" style="width:100%;image-rendering:auto"></div><figcaption><b>Costmap of the room.</b> The bands around walls and furniture are the safety margin the planner keeps the robot out of.</figcaption></figure>
-        </div>
-      </section>
-
-      <section id="amr-nav">
-        <div class="sec-head"><div class="legend"><span class="st sim">Simulation</span></div><h3>Planning routes and avoiding obstacles</h3><p>Navigation was developed and tested in a Gazebo world with a simulated copy of the robot, on a laptop running ROS 2.</p></div>
-        <ol class="flow" aria-label="How the simulation was set up">
-          <li><b>Design</b><span>Robot modelled in Fusion 360</span></li>
-          <li><b>Convert</b><span>Exported to a URDF description</span></li>
-          <li><b>Simulate</b><span>Loaded in Gazebo with a world</span></li>
-          <li><b>Map</b><span>Teleoperation using simultaneous localization and mapping</span></li>
-          <li><b>Navigate</b><span>Goal set in RViz, custom node drives</span></li>
-        </ol>
-                <div class="vidgrid sim3">
-          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-launch-poster.jpg"><source src="media/amr/sim-launch.mp4" type="video/mp4"></video><figcaption><span><b>Start SLAM.</b> The terminal launches SLAM Toolbox and the map in RViz starts empty.</span></figcaption></figure>
-          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-teleop-map-poster.jpg"><source src="media/amr/sim-teleop-map.mp4" type="video/mp4"></video><figcaption><span><b>Map by driving.</b> The simulated robot is driven with keyboard teleop while the occupancy map fills in.</span></figcaption></figure>
-          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-nav-people-poster.jpg"><source src="media/amr/sim-nav-people.mp4" type="video/mp4"></video><figcaption><span><b>Avoid moving obstacles.</b> When a person steps into the path, the robot detects them and replans around them.</span></figcaption></figure>
-        </div>
-        <div class="figs simone">
-          <figure class="fig"><div class="im"><img decoding="async" src="media/amr/sim-map.jpg" alt="Full occupancy map of the simulated environment" loading="lazy" style="max-width:397px;width:100%;margin:0 auto;display:block"></div><figcaption><b>Full map.</b> Built by driving the simulated robot around the whole space.</figcaption></figure>
-        </div>
-      </section>
-
       <section id="amr-data">
         <div class="sec-head"><div class="legend"><span class="st hw">Real hardware</span></div><h3>What the wheel data says (real robot)</h3><p>The final motors and driver are withheld, so these numbers come from a bench setup.</p></div>
 
@@ -1014,7 +992,39 @@ CPR = 1000, time = 10 s = 1/6 min
           <div class="chartwrap" id="chartwrap"><svg id="chart" viewBox="0 0 640 358" role="img" aria-label="Grouped bar chart of left and right wheel RPM for forward, backward, turn left and turn right"></svg><div class="tip" id="tip" hidden></div></div>
         </div>
 
-        <p style="margin-top:1.2rem;color:var(--muted);max-width:68ch"><b style="color:var(--ink);font-weight:600">Direction logic holds.</b> In every run the signs match differential-drive motion: both wheels positive going forward, negative going backward, and opposite signs when turning.</p>
+        <p style="margin-top:1.2rem;color:var(--muted);max-width:100ch"><b style="color:var(--ink);font-weight:600">Direction logic holds.</b> In every run the signs match differential-drive motion: both wheels positive going forward, negative going backward, and opposite signs when turning.</p>
+      </section>
+
+      <section id="amr-map">
+        <div class="sec-head"><div class="legend"><span class="st hw">Real hardware</span></div><h3>Mapping a real room in real time</h3><p>Using SLAM (Simultaneous Localization and Mapping), the robot mapped the room while it was driven by keyboard. The recording shows the live map in RViz: white is free space, black is an obstacle, grey is unmapped, and the red dots are the laser scan.</p></div>
+        <div class="figs one mapvid">
+          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/mapping-poster.jpg"><source src="media/amr/mapping.mp4" type="video/mp4"></video><figcaption><span><b>Real-time environment mapping.</b> RViz on the Pi as the robot is driven around the room.</span></figcaption></figure>
+        </div>
+        <div class="figs sm four" style="margin-top:1rem">
+          <figure class="fig fillw"><div class="im dark"><img decoding="async" src="media/amr/room.jpg" alt="The test room: a plain room with a steel bed, a plastic chair and a window, with the robot standing on the tiled floor" loading="lazy"></div><figcaption><b>The test room.</b> A hostel room with a bed frame, a chair and a barred window. These are the obstacles the map has to pick up.</figcaption></figure>
+          <figure class="fig fillw"><div class="im dark"><img decoding="async" src="media/amr/rviz-obstacles.jpg" alt="RViz showing the robot model with red LiDAR scan points tracing the walls and objects around it" loading="lazy"></div><figcaption><b>Real-time obstacle detection.</b> Red points are LiDAR returns drawn around the robot model in RViz.</figcaption></figure>
+          <figure class="fig fillw"><div class="im dark"><img decoding="async" src="media/amr/map-built.jpg" alt="RViz top-down view of the finished occupancy map: light free space, black walls and obstacles, dark grey unmapped areas, red laser points and the robot model" loading="lazy"></div><figcaption><b>The finished map.</b> Free space is light, obstacles are black, unmapped areas are dark grey, and the red dots are the laser scan.</figcaption></figure>
+          <figure class="fig"><div class="im dark"><img decoding="async" src="media/amr/costmap.jpg" alt="Costmap of the room: thick bands around the walls and furniture with the robot at the centre" loading="lazy" style="width:100%;image-rendering:auto"></div><figcaption><b>Costmap of the room.</b> The bands around walls and furniture are the safety margin the planner keeps the robot out of.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="amr-nav">
+        <div class="sec-head"><div class="legend"><span class="st sim">Simulation</span></div><h3>Planning routes and avoiding obstacles</h3><p>Navigation was developed and tested in a Gazebo world with a simulated copy of the robot, on a laptop running ROS 2.</p></div>
+        <ol class="flow" aria-label="How the simulation was set up">
+          <li><b>Design</b><span>Robot modelled in Fusion 360</span></li>
+          <li><b>Convert</b><span>Exported to a URDF description</span></li>
+          <li><b>Simulate</b><span>Loaded in Gazebo with a world</span></li>
+          <li><b>Map</b><span>Teleoperation using simultaneous localization and mapping</span></li>
+          <li><b>Navigate</b><span>Goal set in RViz, custom node drives</span></li>
+        </ol>
+                <div class="vidgrid sim3">
+          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-launch-poster.jpg"><source src="media/amr/sim-launch.mp4" type="video/mp4"></video><figcaption><span><b>Start SLAM.</b> The terminal launches SLAM Toolbox and the map in RViz starts empty.</span></figcaption></figure>
+          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-teleop-map-poster.jpg"><source src="media/amr/sim-teleop-map.mp4" type="video/mp4"></video><figcaption><span><b>Map by driving.</b> The simulated robot is driven with keyboard teleop while the occupancy map fills in.</span></figcaption></figure>
+          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-nav-people-poster.jpg"><source src="media/amr/sim-nav-people.mp4" type="video/mp4"></video><figcaption><span><b>Avoid moving obstacles.</b> When a person steps into the path, the robot detects them and replans around them.</span></figcaption></figure>
+        </div>
+        <div class="figs simone">
+          <figure class="fig"><div class="im"><img decoding="async" src="media/amr/sim-map.jpg" alt="Full occupancy map of the simulated environment" loading="lazy" style="max-width:397px;width:100%;margin:0 auto;display:block"></div><figcaption><b>Full map.</b> Built by driving the simulated robot around the whole space.</figcaption></figure>
+        </div>
       </section>
 
       <section id="amr-next">
@@ -1131,8 +1141,7 @@ CPR = 1000, time = 10 s = 1/6 min
   </main>
 
   <!-- RESEARCH -->
-  <main class="view" id="v-research" hidden>
-    <div class="vhead"><h2>A review that ended in a framework</h2></div>
+  <main class="view" id="v-research" hidden style="padding-top:1.2rem">
     <div class="paper">
       <figure>
         <img decoding="async" src="media/sos-framework.jpg" alt="Layered diagram of the proposed SoS framework: user, perception, network and processing, application and response, and security and data management layers" loading="lazy">
@@ -1839,6 +1848,5 @@ CPR = 1000, time = 10 s = 1/6 min
   });
 })();
 </script>
-
 
 </body></html>
