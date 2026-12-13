@@ -448,6 +448,12 @@ body { background: var(--bg); }
 .started { max-width: none; }
 .started p { max-width: 62ch; }
 .tmsfig { background: var(--solid); padding: 0.8rem; }
+.oldsum { display: none; }
+#v-projects[data-pick="case"] #card-case .oldsum, #v-projects[data-pick="tms"] #card-tms .oldsum { display: block; }
+#v-projects[data-pick="case"] #card-case .qp, #v-projects[data-pick="tms"] #card-tms .qp { display: none; }
+.qp { margin: 0.2rem 0 0.4rem; display: grid; gap: 0.85rem; }
+.qp dt { font: 700 0.72rem var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+.qp dd { margin: 0; font-size: 0.98rem; line-height: 1.5; color: var(--ink); }
 .tmsfig svg { width: 100%; height: auto; }
 .tmsfig .cap { margin: 0.5rem 0 0; text-align: center; font-size: 0.82rem; color: var(--muted); }
 .tmsfig .io { font: 600 13px var(--body); fill: var(--ink); }
@@ -846,16 +852,21 @@ details.case > summary, details.case[open] > summary { display: none; }
         <p class="vzdesc" id="vzdesc" hidden aria-live="polite"></p>
       </div>
       <div class="txt">
-        <span class="tag">Final-year project · 2025</span>
+        <span class="tag">Major project</span>
         <h3>Autonomous Mobile Robot</h3>
-        <p>An indoor robot built to carry a 300 × 300 × 150 mm payload.<span id="casemore" hidden> A Raspberry Pi 5 runs ROS 2 for mapping and navigation, and an Arduino Nano closes the wheel-speed loop. Built with a teammate under the guidance of my faculty mentor.</span></p>
+        <dl class="qp">
+          <div><dt>The question</dt><dd>Can a low-cost robot map an unfamiliar room and move through it on its own, carrying a payload?</dd></div>
+          <div><dt>The proposal</dt><dd>A differential-drive robot with a 300 × 300 × 150 mm payload bay. A Raspberry Pi 5 runs ROS 2 for mapping and navigation, and an Arduino Nano closes the wheel-speed loop.</dd></div>
+          <div><dt>What was proven</dt><dd>Mapping a real room works on the real robot. Route planning and obstacle avoidance are proven in simulation.</dd></div>
+        </dl>
+        <div class="oldsum"><p>An indoor robot built to carry a 300 × 300 × 150 mm payload.<span id="casemore" hidden> A Raspberry Pi 5 runs ROS 2 for mapping and navigation, and an Arduino Nano closes the wheel-speed loop. Built with a teammate under the guidance of my faculty mentor.</span></p>
         <div class="chips"><span class="chip">ROS 2</span></div>
         <div class="metrics wide cardmetrics" id="cardmetrics" hidden>
           <div class="metric"><b>300×300×150</b><span>payload bay, in mm</span></div>
           <div class="metric"><b>450×350×550</b><span>overall width, depth and height, in mm</span></div>
           <div class="metric"><b>10 Hz</b><span>wheel-speed feedback to ROS 2</span></div>
           <div class="metric"><b>Ø140 mm</b><span>drive wheels, differential drive</span></div>
-        </div>
+        </div></div>
         <div><button class="btn" type="button" id="casebtn" aria-controls="case" aria-expanded="false">Open case study</button></div>
       </div>
     </article>
@@ -1037,7 +1048,12 @@ CPR = 1000, time = 10 s = 1/6 min
       <div class="pic tmsfig"><svg viewBox="0 0 640 380" role="img" aria-label="Black box diagram. Inputs: pedestrians, emergency vehicles, police, general vehicles, street vendors. Outputs: crosswalk signals, prior lane clearance, live traffic data, signal authorized, confiscation of goods."><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><text class="io" x="4" y="52">Pedestrians</text><line class="ln" x1="4" y1="60" x2="214" y2="60" marker-end="url(#ar)"/><text class="io" x="4" y="114">Emergency vehicles</text><line class="ln" x1="4" y1="122" x2="214" y2="122" marker-end="url(#ar)"/><text class="io" x="4" y="176">Police</text><line class="ln" x1="4" y1="184" x2="214" y2="184" marker-end="url(#ar)"/><text class="io" x="4" y="238">General vehicles</text><line class="ln" x1="4" y1="246" x2="214" y2="246" marker-end="url(#ar)"/><text class="io" x="4" y="300">Street vendors</text><line class="ln" x1="4" y1="308" x2="214" y2="308" marker-end="url(#ar)"/><text class="io" x="636" y="52" text-anchor="end">Crosswalk signals</text><line class="ln" x1="426" y1="60" x2="632" y2="60" marker-end="url(#ar)"/><text class="io" x="636" y="114" text-anchor="end">Prior lane clearance</text><line class="ln" x1="426" y1="122" x2="632" y2="122" marker-end="url(#ar)"/><text class="io" x="636" y="176" text-anchor="end">Live traffic data</text><line class="ln" x1="426" y1="184" x2="632" y2="184" marker-end="url(#ar)"/><text class="io" x="636" y="238" text-anchor="end">Signal authorized</text><line class="ln" x1="426" y1="246" x2="632" y2="246" marker-end="url(#ar)"/><text class="io" x="636" y="300" text-anchor="end">Confiscation of goods</text><line class="ln" x1="426" y1="308" x2="632" y2="308" marker-end="url(#ar)"/><rect class="bx" x="218" y="24" width="204" height="300" rx="16"/><text class="bt" x="320" y="164" text-anchor="middle">Smart Traffic</text><text class="bt" x="320" y="188" text-anchor="middle">Management</text><text class="bt" x="320" y="212" text-anchor="middle">System</text><text class="hd" x="4" y="16">INPUT</text><text class="hd" x="636" y="16" text-anchor="end">OUTPUT</text></svg><p class="cap">Black box diagram</p></div>
       <div class="txt">
         <h3>Smart Traffic Management System</h3>
-        <p>A concept for getting ambulances and fire engines through congested roads faster. The team framed the problem and its stakeholders, compared five concepts against twelve weighted criteria, and chose an Emergency Driver App that requests priority signals and a cleared route. It stops at concept stage.</p>
+        <dl class="qp">
+          <div><dt>The question</dt><dd>How can an ambulance or fire engine get through congested roads faster, without making the road less safe for everyone else?</dd></div>
+          <div><dt>The proposal</dt><dd>An Emergency Driver App that requests priority signals and a cleared route ahead of the vehicle.</dd></div>
+          <div><dt>How it was decided</dt><dd>Five concepts were screened against a reference on twelve criteria, then scored with weights. It stops at concept stage.</dd></div>
+        </dl>
+        <div class="oldsum"><p>A concept for getting ambulances and fire engines through congested roads faster. The team framed the problem and its stakeholders, compared five concepts against twelve weighted criteria, and chose an Emergency Driver App that requests priority signals and a cleared route. It stops at concept stage.</p></div>
         <div><button class="btn" type="button" id="tmsbtn" aria-controls="tms" aria-expanded="false">Open case study</button></div>
       </div>
     </article>
