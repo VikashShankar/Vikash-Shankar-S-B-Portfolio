@@ -758,6 +758,25 @@ details.case > summary, details.case[open] > summary { display: none; }
 #case .sec-head p:not(.eyebrow) { font-size: 1.12rem; line-height: 1.7; color: var(--ink); opacity: .82; max-width: 78ch; padding-left: 1.1rem; border-left: 3px solid var(--accent, #0f766e); }
 #case .sec-head p.eyebrow { padding-left: 0; border-left: 0; font-size: .78rem; opacity: 1; color: var(--muted); }
 @media (max-width: 760px) { #case .sec-head p:not(.eyebrow) { font-size: 1.02rem; padding-left: .85rem; } }
+
+#card-start { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 1.4rem; align-items: center; padding: 1.1rem 1.4rem 1.1rem 1.1rem; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); margin-top: 1.6rem; }
+#card-start .pic { width: 132px; aspect-ratio: 1; min-height: 0; height: auto; border-radius: 16px; overflow: hidden; }
+#card-start .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+#card-start .txt { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.4rem; row-gap: .15rem; align-items: center; }
+#card-start .txt .tag, #card-start .txt h3, #card-start .txt p { grid-column: 1; margin: 0; }
+#card-start .txt h3 { font-size: 1.35rem; }
+#card-start .txt p { font-size: 1rem; color: var(--muted); }
+#card-start .txt > div:last-child { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+@media (max-width: 760px) {
+  #card-start { grid-template-columns: 84px minmax(0, 1fr); gap: 1rem; padding: .9rem; }
+  #card-start .pic { width: 84px; border-radius: 12px; }
+  #card-start .txt { grid-template-columns: minmax(0, 1fr); }
+  #card-start .txt > div:last-child { grid-column: 1; grid-row: auto; margin-top: .6rem; }
+}
+
+#card-start { grid-template-columns: minmax(0, 1fr); padding: 1.2rem 1.5rem; }
+#card-start .pic { display: none; }
+@media (max-width: 760px) { #card-start { grid-template-columns: minmax(0, 1fr); padding: 1rem 1.1rem; } }
 </style>
 
 
@@ -870,20 +889,23 @@ details.case > summary, details.case[open] > summary { display: none; }
           <div><dt>What was proven</dt><dd>Mapping a real room works on the real robot. Route planning and obstacle avoidance are proven in simulation.</dd></div>
         </dl>
         <div class="oldsum"><p>An indoor robot built to carry a 300 × 300 × 150 mm payload.<span id="casemore" hidden> A Raspberry Pi 5 runs ROS 2 for mapping and navigation, and an Arduino Nano closes the wheel-speed loop. Built with a teammate under the guidance of my faculty mentor.</span></p>
-        <div class="chips"><span class="chip">ROS 2</span></div>
         <div class="metrics wide cardmetrics" id="cardmetrics" hidden>
           <div class="metric"><b>300×300×150</b><span>payload bay, in mm</span></div>
           <div class="metric"><b>450×350×550</b><span>overall width, depth and height, in mm</span></div>
           <div class="metric"><b>10 Hz</b><span>wheel-speed feedback to ROS 2</span></div>
           <div class="metric"><b>Ø140 mm</b><span>drive wheels, differential drive</span></div>
         </div></div>
-        <div><button class="btn" type="button" id="casebtn" aria-controls="case" aria-expanded="false">Open case study</button></div>
+        <div><button class="btn" type="button" id="casebtn" aria-controls="case" aria-expanded="false">Know more</button></div>
       </div>
     </article>
 
     <details class="case" id="case">
       <summary>Case study: Autonomous Mobile Robot</summary>
       <div class="amr">
+      <section id="amr-why">
+        <div class="sec-head"><p class="eyebrow">Why this robot</p><h3>Carrying small items so people don't have to</h3><p>Offices, hospitals and labs all spend staff time walking small things from place to place. This robot is built to do that on its own: documents and stationery in an office, medications and PPE kits in a hospital, test tubes and chemical bottles in a lab.</p></div>
+      </section>
+
       <section id="amr-build">
         <div class="sec-head"><p class="eyebrow">Design and build</p><h3>From a drawing to an aluminium frame</h3><p>The first CAD concept sized the chassis around the payload, with the drive wheels at the centre of the base. The built robot keeps the payload bay but moves the drive axle toward the rear, adds a single front caster, and swaps the solid box for a three-level aluminium extrusion frame with acrylic shelves, a LiDAR on top and the electronics in the base.</p></div>
         <div class="figs pair">
@@ -893,12 +915,12 @@ details.case > summary, details.case[open] > summary { display: none; }
         <figure class="fig" style="margin-top:1rem"><div class="im"><img decoding="async" src="media/amr/drawing.jpg" alt="Engineering drawing of the robot with payload showing top, front and side views with dimensions in millimetres" loading="lazy"></div><figcaption><b>Initial engineering drawing.</b> 450 mm wide, 350 mm deep and 550 mm tall including the LiDAR, on 140 mm drive wheels centred on the base. The payload bay and overall size carried into the build; the wheel position and the frame did not.</figcaption></figure>
 
         <dl class="specs">
-          <div><dt>Compute</dt><dd>Raspberry Pi 5 running ROS 2 for SLAM, Nav2 and the motor node</dd></div>
+          <div><dt>Compute</dt><dd>Raspberry Pi 5 running ROS 2 for SLAM and custom navigation nodes</dd></div>
           <div><dt>Low level</dt><dd>Arduino Nano with a motor driver for PWM, direction and encoder counting</dd></div>
-          <div><dt>Drive</dt><dd>Two DC gear motors with encoders (1000 counts per revolution) and a front caster</dd></div>
-          <div><dt>Sensing</dt><dd>2D LiDAR, 360° scan, mounted at the centre of the roof</dd></div>
+          <div><dt>Drive</dt><dd>Two DC gear motors with encoders and a front caster</dd></div>
+          <div><dt>Sensing</dt><dd>2D LiDAR, 360° scan</dd></div>
           <div><dt>Frame</dt><dd>Aluminium extrusion with acrylic shelves, sized for a 300 × 300 × 150 mm payload</dd></div>
-          <div><dt>Tools</dt><dd>ROS 2, custom nodes</dd></div>
+          <div><dt>Framework</dt><dd>ROS 2</dd></div>
         </dl>
 
         <div class="sec-head" style="margin-top:2.4rem;margin-bottom:0"><h3 style="font-size:1.4rem">The robot's nervous system</h3><p>The Raspberry Pi is the brain, the Arduino Nano is the spinal cord, the LiDAR is the eyes, and the motors with their encoders are the muscles and the sense of motion.</p></div>
@@ -916,7 +938,7 @@ details.case > summary, details.case[open] > summary { display: none; }
             <text class="dt" x="235" y="57">2D LiDAR</text><text class="ds" x="235" y="74">360° scan</text>
 
             <rect class="bx" x="335" y="22" width="170" height="76" rx="14"/><rect class="t1" x="335" y="22" width="170" height="76" rx="14"/>
-            <text class="dt" x="420" y="50">Raspberry Pi 5</text><text class="ds" x="420" y="68">ROS 2 · SLAM · Nav2</text><text class="ds" x="420" y="85">high-level control</text>
+            <text class="dt" x="420" y="50">Raspberry Pi 5</text><text class="ds" x="420" y="68">ROS 2 · SLAM · navigation</text><text class="ds" x="420" y="85">high-level control</text>
 
             <rect class="bx" x="590" y="22" width="190" height="76" rx="14"/><rect class="t3" x="590" y="22" width="190" height="76" rx="14"/>
             <text class="dt" x="685" y="50">Laptop</text><text class="ds" x="685" y="68">SSH terminal into the Pi</text>
@@ -996,20 +1018,20 @@ CPR = 1000, time = 10 s = 1/6 min
       </section>
 
       <section id="amr-map">
-        <div class="sec-head"><div class="legend"><span class="st hw">Real hardware</span></div><h3>Mapping a real room in real time</h3><p>Using SLAM (Simultaneous Localization and Mapping), the robot mapped the room while it was driven by keyboard. The recording shows the live map in RViz: white is free space, black is an obstacle, grey is unmapped, and the red dots are the laser scan.</p></div>
-        <div class="figs one mapvid">
-          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/mapping-poster.jpg"><source src="media/amr/mapping.mp4" type="video/mp4"></video><figcaption><span><b>Real-time environment mapping.</b> RViz on the Pi as the robot is driven around the room.</span></figcaption></figure>
-        </div>
+        <div class="sec-head"><div class="legend"><span class="st hw">Real hardware</span></div><h3>Mapping a real room in real time</h3><p>Using SLAM (Simultaneous Localization and Mapping), the robot mapped the room while it was driven by keyboard.</p></div>
         <div class="figs sm four" style="margin-top:1rem">
           <figure class="fig fillw"><div class="im dark"><img decoding="async" src="media/amr/room.jpg" alt="The test room: a plain room with a steel bed, a plastic chair and a window, with the robot standing on the tiled floor" loading="lazy"></div><figcaption><b>The test room.</b> A hostel room with a bed frame, a chair and a barred window. These are the obstacles the map has to pick up.</figcaption></figure>
           <figure class="fig fillw"><div class="im dark"><img decoding="async" src="media/amr/rviz-obstacles.jpg" alt="RViz showing the robot model with red LiDAR scan points tracing the walls and objects around it" loading="lazy"></div><figcaption><b>Real-time obstacle detection.</b> Red points are LiDAR returns drawn around the robot model in RViz.</figcaption></figure>
           <figure class="fig fillw"><div class="im dark"><img decoding="async" src="media/amr/map-built.jpg" alt="RViz top-down view of the finished occupancy map: light free space, black walls and obstacles, dark grey unmapped areas, red laser points and the robot model" loading="lazy"></div><figcaption><b>The finished map.</b> Free space is light, obstacles are black, unmapped areas are dark grey, and the red dots are the laser scan.</figcaption></figure>
           <figure class="fig"><div class="im dark"><img decoding="async" src="media/amr/costmap.jpg" alt="Costmap of the room: thick bands around the walls and furniture with the robot at the centre" loading="lazy" style="width:100%;image-rendering:auto"></div><figcaption><b>Costmap of the room.</b> The bands around walls and furniture are the safety margin the planner keeps the robot out of.</figcaption></figure>
         </div>
+        <div class="figs one mapvid" style="margin-top:1rem">
+          <figure class="vid"><video controls preload="none" playsinline poster="media/amr/mapping-poster.jpg"><source src="media/amr/mapping.mp4" type="video/mp4"></video><figcaption><span><b>Real-time environment mapping.</b> RViz on the Pi as the robot is driven around the room.</span></figcaption></figure>
+        </div>
       </section>
 
       <section id="amr-nav">
-        <div class="sec-head"><div class="legend"><span class="st sim">Simulation</span></div><h3>Planning routes and avoiding obstacles</h3><p>Navigation was developed and tested in a Gazebo world with a simulated copy of the robot, on a laptop running ROS 2.</p></div>
+        <div class="sec-head"><div class="legend"><span class="st sim">Simulation</span></div><h3>Planning routes and avoiding obstacles</h3><p>Navigation was developed and tested in a Gazebo world with a simulated copy of the robot, on a laptop.</p></div>
         <ol class="flow" aria-label="How the simulation was set up">
           <li><b>Design</b><span>Robot modelled in Fusion 360</span></li>
           <li><b>Convert</b><span>Exported to a URDF description</span></li>
@@ -1017,13 +1039,13 @@ CPR = 1000, time = 10 s = 1/6 min
           <li><b>Map</b><span>Teleoperation using simultaneous localization and mapping</span></li>
           <li><b>Navigate</b><span>Goal set in RViz, custom node drives</span></li>
         </ol>
+        <div class="figs simone" style="margin-bottom:1rem">
+          <figure class="fig"><div class="im"><img decoding="async" src="media/amr/sim-map.jpg" alt="Full occupancy map of the simulated environment" loading="lazy" style="max-width:397px;width:100%;margin:0 auto;display:block"></div><figcaption><b>Full map.</b> Built by driving the simulated robot around the whole space.</figcaption></figure>
+        </div>
                 <div class="vidgrid sim3">
           <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-launch-poster.jpg"><source src="media/amr/sim-launch.mp4" type="video/mp4"></video><figcaption><span><b>Start SLAM.</b> The terminal launches SLAM Toolbox and the map in RViz starts empty.</span></figcaption></figure>
           <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-teleop-map-poster.jpg"><source src="media/amr/sim-teleop-map.mp4" type="video/mp4"></video><figcaption><span><b>Map by driving.</b> The simulated robot is driven with keyboard teleop while the occupancy map fills in.</span></figcaption></figure>
           <figure class="vid"><video controls preload="none" playsinline poster="media/amr/sim-nav-people-poster.jpg"><source src="media/amr/sim-nav-people.mp4" type="video/mp4"></video><figcaption><span><b>Avoid moving obstacles.</b> When a person steps into the path, the robot detects them and replans around them.</span></figcaption></figure>
-        </div>
-        <div class="figs simone">
-          <figure class="fig"><div class="im"><img decoding="async" src="media/amr/sim-map.jpg" alt="Full occupancy map of the simulated environment" loading="lazy" style="max-width:397px;width:100%;margin:0 auto;display:block"></div><figcaption><b>Full map.</b> Built by driving the simulated robot around the whole space.</figcaption></figure>
         </div>
       </section>
 
@@ -1032,7 +1054,7 @@ CPR = 1000, time = 10 s = 1/6 min
         <div class="card" style="padding:1.3rem 1.5rem">
           <ul class="checklist">
             <li>Optimise wheel drift with a per-wheel speed loop.</li>
-            <li>Optimise navigation on the real robot with Nav2.</li>
+            <li>Optimise navigation on the real robot.</li>
           </ul>
         </div>
       </section>
@@ -1064,7 +1086,7 @@ CPR = 1000, time = 10 s = 1/6 min
           <div><dt>How it was decided</dt><dd>Five concepts were screened against a reference on twelve criteria, then scored with weights. It stops at concept stage.</dd></div>
         </dl>
         <div class="oldsum"><p>A concept for getting ambulances and fire engines through congested roads faster. The team framed the problem and its stakeholders, compared five concepts against twelve weighted criteria, and chose an Emergency Driver App that requests priority signals and a cleared route. It stops at concept stage.</p></div>
-        <div><button class="btn" type="button" id="tmsbtn" aria-controls="tms" aria-expanded="false">Open case study</button></div>
+        <div><button class="btn" type="button" id="tmsbtn" aria-controls="tms" aria-expanded="false">Know more</button></div>
       </div>
     </article>
     <details class="case" id="tms">
@@ -1108,8 +1130,8 @@ CPR = 1000, time = 10 s = 1/6 min
       <div class="txt">
         <span class="tag">Early work · 2019</span>
         <h3>Where it all started</h3>
-        <p>At 15, I finished the Ranger and Electro-blocks robotics courses at a maker lab in Coimbatore. I assembled and programmed an agriculture robot that levels soil and cuts furrows, and built a water level indicator with sensors, LEDs and a buzzer.</p>
-        <div><button class="btn" type="button" id="startbtn" aria-controls="start">Open projects</button></div>
+        <p>At 15, while others were choosing a stream, I was already building robots.</p>
+        <div><button class="btn" type="button" id="startbtn" aria-controls="start">Know more</button></div>
       </div>
     </article>
     <div class="casebar" id="bar-start"><button class="btn ghost" type="button" data-close="start">Close</button></div>
@@ -1243,7 +1265,7 @@ CPR = 1000, time = 10 s = 1/6 min
 
   /* case study toggle */
   var caseEl = document.getElementById('case'), caseBtn = document.getElementById('casebtn');
-  function syncCase() { if (!caseEl || !caseBtn) return; caseBtn.textContent = 'Open case study'; caseBtn.hidden = caseEl.open; var bc = document.getElementById('bar-case'); if (bc) bc.hidden = !caseEl.open; var cm = document.getElementById('casemore'); if (cm) cm.hidden = !caseEl.open; var mt = document.getElementById('cardmetrics'); if (mt) mt.hidden = !caseEl.open; caseBtn.setAttribute('aria-expanded', caseEl.open ? 'true' : 'false'); }
+  function syncCase() { if (!caseEl || !caseBtn) return; caseBtn.textContent = 'Know more'; caseBtn.hidden = caseEl.open; var bc = document.getElementById('bar-case'); if (bc) bc.hidden = !caseEl.open; var cm = document.getElementById('casemore'); if (cm) cm.hidden = !caseEl.open; var mt = document.getElementById('cardmetrics'); if (mt) mt.hidden = !caseEl.open; caseBtn.setAttribute('aria-expanded', caseEl.open ? 'true' : 'false'); }
   caseBtn.addEventListener('click', function () {
     caseEl.open = !caseEl.open; syncCase();
     if (caseEl.open) document.getElementById('card-case').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1435,6 +1457,8 @@ CPR = 1000, time = 10 s = 1/6 min
     var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '400px' });
     io.observe(host);
   } else { load(); }
+  /* fetch three.js while the browser is idle, so the animation can start 0.9 s after Projects opens, not after a download */
+  (function () { var pre = function () { load(); }; if ('requestIdleCallback' in window) requestIdleCallback(pre, { timeout: 4000 }); else setTimeout(pre, 2500); })();
   function boot() {
   if (!window.THREE) return;
   var T = THREE, renderer;
@@ -1595,13 +1619,13 @@ CPR = 1000, time = 10 s = 1/6 min
 
   /* ---- state ---- */
   var info = {
-    lidar: ['LiDAR', '2D LiDAR, a 360° scan from the centre of the roof.'],
+    lidar: ['LiDAR', '2D LiDAR with a 360° scan.'],
     deck: ['Acrylic decks', 'Roof, payload shelf and electronics base.'],
     frame: ['Aluminium frame', 'Extrusion rings and corner posts, sized around a 300 × 300 × 150 mm payload.'],
     battery: ['Battery', 'The orange battery pack, sitting on the base deck.'],
-    pi: ['Raspberry Pi 5', 'Runs ROS 2 for SLAM, Nav2 and the motor node.'],
+    pi: ['Raspberry Pi 5', 'Runs ROS 2 for SLAM and custom navigation nodes.'],
     driver: ['Arduino Nano and motor driver', 'PWM, direction and encoder counting for the two motors.'],
-    motor: ['Gear motors', 'Two DC gear motors with encoders, 1000 counts per revolution.'],
+    motor: ['Gear motors', 'Two DC gear motors with encoders.'],
     wheel: ['Drive wheels', 'Ø140 mm wheels, differential drive.'],
     caster: ['Front caster', 'A single caster at the front keeps the base level while the drive wheels steer.']
   };
@@ -1612,8 +1636,8 @@ CPR = 1000, time = 10 s = 1/6 min
   if (noteEl) noteEl.hidden = false;
   host.classList.add('live');
 
-  /* timeline, played once: facing front for 2 s, comes apart, then rebuilds. Turning is by mouse or finger only. */
-  var A = 2, B = A + 1.9, C = B + 2.2, Dd = C + 1.9, END = Dd;
+  /* timeline, played once: facing front for 0.9 s, comes apart, then rebuilds. Turning is by mouse or finger only. */
+  var A = 0.9, B = A + 1.9, C = B + 2.2, Dd = C + 1.9, END = Dd;
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function timeline(c) {
     var e = c < A ? 0 : c < B ? ease((c - A) / (B - A)) : c < C ? 1 : c < Dd ? 1 - ease((c - C) / (Dd - C)) : 0;
@@ -1739,7 +1763,7 @@ CPR = 1000, time = 10 s = 1/6 min
 (function () {
   var d = document.getElementById('tms'), b = document.getElementById('tmsbtn');
   if (!d || !b) return;
-  function sync() { b.textContent = 'Open case study'; b.hidden = d.open; var bt = document.getElementById('bar-tms'); if (bt) bt.hidden = !d.open; b.setAttribute('aria-expanded', d.open ? 'true' : 'false'); }
+  function sync() { b.textContent = 'Know more'; b.hidden = d.open; var bt = document.getElementById('bar-tms'); if (bt) bt.hidden = !d.open; b.setAttribute('aria-expanded', d.open ? 'true' : 'false'); }
   b.addEventListener('click', function () { d.open = !d.open; sync(); if (d.open) document.getElementById('card-tms').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   d.addEventListener('toggle', sync);
 })();
