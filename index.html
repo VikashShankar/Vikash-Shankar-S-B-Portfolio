@@ -777,6 +777,44 @@ details.case > summary, details.case[open] > summary { display: none; }
 #card-start { grid-template-columns: minmax(0, 1fr); padding: 1.2rem 1.5rem; }
 #card-start .pic { display: none; }
 @media (max-width: 760px) { #card-start { grid-template-columns: minmax(0, 1fr); padding: 1rem 1.1rem; } }
+
+/* both early-work videos are portrait: show them upright, not cropped */
+#start .pair .proj .pic { display: grid; place-items: center; background: #0b0b0b; border-radius: 22px; padding: 0; }
+#start .pair .proj .pic video { aspect-ratio: 480 / 848; width: auto; max-width: 100%; height: min(74vh, 640px); object-fit: contain; background: #0b0b0b; border-radius: 22px; }
+@media (max-width: 760px) { #start .pair .proj .pic video { height: min(72vh, 560px); } }
+
+/* agriculture robot: landscape thumbnail, then the box turns upright when the portrait video plays */
+#start .pair .proj .pic.agri { display: block; background: none; border-radius: 22px; }
+#start .pair .proj .pic.agri video { aspect-ratio: 16 / 10; width: 100%; height: auto; object-fit: cover; }
+#start .pair .proj .pic.agri.playing { display: grid; place-items: center; background: #0b0b0b; }
+#start .pair .proj .pic.agri.playing video { aspect-ratio: 480 / 848; width: auto; max-width: 100%; height: min(74vh, 640px); object-fit: contain; background: #0b0b0b; }
+@media (max-width: 760px) { #start .pair .proj .pic.agri.playing video { height: min(72vh, 560px); } }
+
+/* when playing, keep only the upright video: no dark box around it */
+#start .pair .proj .pic.agri.playing { display: block; background: none; width: fit-content; max-width: 100%; margin-inline: auto; border-radius: 22px; overflow: hidden; }
+#start .pair .proj .pic.agri.playing video { display: block; background: none; border-radius: 22px; }
+
+/* quiet page headings on Experience and Projects */
+#v-experience > .vhead, #v-projects > .vhead { margin-bottom: 1.2rem; }
+#v-experience > .vhead h2, #v-projects > .vhead h2 { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+/* certification: plain year, no circle or timeline line */
+.certs::before { display: none; }
+.cgroup { grid-template-columns: 84px minmax(0, 1fr); }
+.ring, .cgroup:hover .ring { width: auto; height: auto; border: 0; background: none; padding: 0; border-radius: 0; display: block; transform: none; }
+.ring span, .cgroup:hover .ring span { display: block; width: auto; height: auto; background: none; border-radius: 0; font: 700 1.25rem var(--display); color: var(--ink); padding-top: 0.55rem; }
+@media (max-width: 760px) { .cgroup { grid-template-columns: 56px minmax(0, 1fr); } .ring span { font-size: 1rem; } }
+.ring, .cgroup:hover .ring { text-align: left; justify-self: start; }
+.ring span, .cgroup:hover .ring span { text-align: left; }
+
+/* certification: year as a quiet label above each group */
+.certs { gap: 1.8rem; }
+.cgroup, .cgroup { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.ring span, .cgroup:hover .ring span { font: 600 0.82rem var(--body); letter-spacing: 0.16em; color: var(--muted); padding-top: 0; }
+@media (max-width: 760px) { .cgroup { grid-template-columns: minmax(0, 1fr); } .ring span { font-size: 0.78rem; } }
+
+#v-resume > .vhead { margin-bottom: 1.2rem; }
+#v-resume > .vhead h2 { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 </style>
 
 
@@ -1143,15 +1181,15 @@ CPR = 1000, time = 10 s = 1/6 min
 
     <div class="pair">
     <article class="proj">
-      <div class="pic"><video controls preload="none" playsinline poster="media/ranger-poster.jpg"><source src="media/ranger-robot.mp4" type="video/mp4"></video></div>
+      <div class="pic agri"><video id="agrivid" controls preload="none" playsinline poster="media/ranger-poster.jpg"><source src="media/ranger-robot.mp4" type="video/mp4"></video></div>
       <div class="txt">
         <span class="tag">Ranger course</span>
         <h3>The agriculture robot</h3>
-        <p>A four-wheeled robot that prepares a bed of soil. A front leveller smooths the ground and a servo-driven gripper uses its fingers to cut furrows. The kit was provided; I assembled the robot myself and programmed it with block-based programming, since I didn't know how to code yet.</p>
+        <p>A four-wheeled robot that prepares a bed of soil. A front leveller smooths the ground and a servo-driven gripper uses its fingers to cut furrows. The kit was provided; I assembled the robot myself and programmed it with block-based programming.</p>
       </div>
     </article>
     <article class="proj">
-      <div class="pic"><video controls preload="none" playsinline poster="media/sensor-poster.jpg"><source src="media/sensor-model.mp4" type="video/mp4"></video></div>
+      <div class="pic agri"><video id="waterVid" controls preload="none" playsinline poster="media/sensor-poster.jpg"><source src="media/sensor-model.mp4" type="video/mp4"></video></div>
       <div class="txt">
         <span class="tag">Electro-blocks course</span>
         <h3>Water level indicator</h3>
@@ -1186,8 +1224,7 @@ CPR = 1000, time = 10 s = 1/6 min
   </main>
 
   <!-- CERTIFICATION -->
-  <main class="view" id="v-certification" hidden>
-    <div class="vhead"><h2>A path, 2019 to 2024</h2></div>
+  <main class="view" id="v-certification" hidden style="padding-top:1.2rem">
     <div class="certs">
       <section class="cgroup"><div class="ring"><span>2024</span></div><div class="citems">
         <div class="citem"><b>Computer Vision Onramp</b><span>MathWorks · 29 Jan 2024</span><div class="vlinks"><button type="button" class="vlink" data-name="computer-vision-onramp" data-title="Computer Vision Onramp">View certificate →</button></div></div>
@@ -1289,16 +1326,12 @@ CPR = 1000, time = 10 s = 1/6 min
       window.claude.use('downloads').then(function (d) { dls = d; }, function () {});
     }
   } catch (e) {}
-  dl.addEventListener('click', function (e) {
-    if (!dls) return; /* fall back to opening the PDF in a new tab */
-    e.preventDefault();
-    st.textContent = 'Preparing…';
+  dl.addEventListener('click', function () {
+    /* the link itself opens the PDF in a new tab; where downloads are available, also save a copy */
+    if (!dls) return;
     fetch('media/Vikash_Shankar_Resume.pdf').then(function (r) { return r.blob(); }).then(function (b) {
       return dls.save({ filename: 'S_B_Vikash_Shankar_Resume.pdf', data: b });
-    }).then(function () { st.textContent = 'Saved.'; }, function (err) {
-      st.textContent = (err && err.code === 'declined') ? '' : 'Could not save here. Opening the PDF instead.';
-      if (!err || err.code !== 'declined') window.open('media/Vikash_Shankar_Resume.pdf', '_blank');
-    });
+    }).then(function () { st.textContent = 'Saved.'; }, function () { st.textContent = ''; });
   });
   /* certificate pop-up */
   var lb = document.getElementById('lb'), lbimg2 = document.getElementById('lbimg2'), curPdf = '', lbimg = document.getElementById('lbimg'), lbt = document.getElementById('lbt'), lbdl = document.getElementById('lbdl'), lbx = document.getElementById('lbx'), lastBtn = null, curName = '';
@@ -1871,6 +1904,20 @@ CPR = 1000, time = 10 s = 1/6 min
     });
   });
 })();
+
+  /* agriculture robot video: show it upright once it starts playing */
+  (function () {
+    ['agrivid', 'waterVid'].forEach(function (id) {
+      var v = document.getElementById(id); if (!v) return;
+      var box = v.parentNode;
+      v.addEventListener('play', function () { box.classList.add('playing'); });
+      v.addEventListener('ended', function () {
+        box.classList.remove('playing');
+        try { if (document.fullscreenElement === v) document.exitFullscreen(); } catch (e) {}
+        v.load(); /* back to the thumbnail */
+      });
+    });
+  })();
 </script>
 
 </body></html>
