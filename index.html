@@ -567,7 +567,7 @@ nav.atend{ -webkit-mask-image: none; mask-image: none; }
 header.top{ background: none; pointer-events: none; }
 header.top .hl, header.top nav{ pointer-events: auto; }
 body{ min-height: 100dvh; }
-#casebtn, #tmsbtn, #startbtn{ padding: 0.5rem 1rem; font-size: 0.84rem; }
+#casebtn, #tmsbtn, #startbtn, #safetybtn, #bizbtn, #dsbtn{ padding: 0.5rem 1rem; font-size: 0.84rem; }
 .calibrun{ display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1.2rem; align-items: start; margin-top: 2.4rem; }
 .calibtxt{ min-width: 0; }
 @media (max-width: 760px){.calibrun{ grid-template-columns: minmax(0, 1fr); }
@@ -608,7 +608,7 @@ details.case > summary, details.case[open] > summary{ display: none; }
 .cardmetrics{ align-content: start; grid-auto-rows: min-content; }
 #v-projects:not([data-pick="case"]) :is(#case, #bar-case){ display: none !important; }
 #v-projects:not([data-pick="tms"]) :is(#tms, #bar-tms){ display: none !important; }
-#v-projects[data-pick="case"] :is(#card-tms, #card-arms, #card-start), #v-projects[data-pick="tms"] :is(#card-case, #card-arms, #card-start), #v-projects[data-pick="start"] :is(#card-case, #card-tms, #card-arms){ display: none !important; }
+#v-projects[data-pick="case"] :is(#card-tms, #card-arms, #card-safety, #card-start, #card-biz), #v-projects[data-pick="tms"] :is(#card-case, #card-arms, #card-safety, #card-start, #card-biz), #v-projects[data-pick="start"] :is(#card-case, #card-tms, #card-arms, #card-safety, #card-biz){ display: none !important; }
 #v-projects[data-pick="case"] :is(#card-case, #case), #v-projects[data-pick="tms"] :is(#card-tms, #tms){ animation: pickin .45s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes pickin{ from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce){#v-projects :is(#card-case, #case, #card-tms, #tms){ animation: none !important; }
@@ -616,6 +616,23 @@ details.case > summary, details.case[open] > summary{ display: none; }
 @media (min-width: 761px){#v-projects[data-pick="case"] #card-case h3, #v-projects[data-pick="tms"] #card-tms h3{ padding-right: 5.5rem; }
  }
 #v-projects:not([data-pick="start"]) :is(#start, #bar-start){ display: none; }
+#v-projects:not([data-pick="safety"]) :is(#safety, #bar-safety){ display: none; }
+#v-projects:not([data-pick="biz"]) :is(#biz, #bar-biz){ display: none; }
+#v-projects:not([data-pick="ds"]) :is(#ds, #bar-ds){ display: none; }
+#v-projects[data-pick="ds"] article.proj{ display: none !important; }
+#v-projects[data-pick="ds"] #ds{ animation: pickin .45s cubic-bezier(.2,.8,.2,1) both; scroll-margin-top: 4.6rem; }
+#bar-ds{ margin: 0.2rem 0 -2.4rem; }
+#v-projects[data-pick="ds"] #ds .started{ margin-top: 0.4rem; padding-top: 0.4rem; }
+#card-ds{ margin-top: 2.4rem; }
+#card-ds .pic img{ object-fit: contain; background: #fff; }
+#v-projects[data-pick="biz"] article.proj{ display: none !important; }
+#v-projects[data-pick="biz"] #biz{ animation: pickin .45s cubic-bezier(.2,.8,.2,1) both; scroll-margin-top: 4.6rem; }
+#bar-biz{ margin: 0.2rem 0 -2.4rem; }
+#v-projects[data-pick="biz"] #biz .started{ margin-top: 0.4rem; padding-top: 0.4rem; }
+#v-projects[data-pick="safety"] article.proj{ display: none !important; }
+#v-projects[data-pick="safety"] #safety{ animation: pickin .45s cubic-bezier(.2,.8,.2,1) both; scroll-margin-top: 4.6rem; }
+#bar-safety{ margin: 0.2rem 0 -2.4rem; }
+#v-projects[data-pick="safety"] #safety .started{ margin-top: 0.4rem; padding-top: 0.4rem; }
 #v-projects[data-pick="start"] #start{ animation: pickin .45s cubic-bezier(.2,.8,.2,1) both; }
 #bar-start{ margin: 0.2rem 0 -2.4rem; }
 #v-projects[data-pick="start"] #start .started{ margin-top: 0.4rem; }
@@ -906,7 +923,54 @@ header.top, header.top *, .pill, .pill[aria-current="page"], .pill[aria-current=
 /* small "Team project" mark above the title of team projects */
 .proj h3 .team{ display: flex; align-items: center; gap: 0.4rem; width: fit-content; margin: 0 0 0.55rem; font: 600 0.72rem/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--g2t); background: color-mix(in srgb, var(--g1) 10%, transparent); padding: 0.32rem 0.7rem; border-radius: 999px; }
 .proj h3 .team svg{ flex: none; }
+#card-safety{ margin-top: 2.4rem; }
+#card-safety .txt p{ margin: 0; }
+#safety .plainlist{ margin: 0.2rem 0 0; padding-left: 1.2rem; color: var(--mut, inherit); line-height: 1.65; max-width: 62ch; }
+#safety .safefig{ margin: 1.2rem 0; }
+#safety .safefig img{ display: block; width: 100%; max-width: 640px; border-radius: 14px; background: #fff; }
+#safety .safefig figcaption{ margin-top: 0.6rem; font-size: 0.85rem; opacity: 0.75; max-width: 62ch; }
+#safety .sec, #biz .sec, #ds .sec{ margin: 2rem 0 0.4rem; font-size: 1.35rem; font-weight: 700; }
+#safety .lead, #biz .lead, #ds .lead{ color: var(--muted); max-width: 68ch; margin: 0 0 1rem; }
+#safety .plainlist{ color: var(--muted); }
+
+/* projects split into groups */
+.grp{ display: flex; align-items: center; gap: 0.8rem; margin: 0 0 1.4rem; font: 600 0.78rem/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.grp::after{ content: ""; flex: 1; height: 1px; background: var(--line); }
+.grp{ margin-top: 1.4rem; }
+.grp2{ margin-top: 3.6rem; }
+#v-projects:not([data-pick=""]) .grp{ display: none; }
+.proj h3 .marks{ display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.55rem; }
+.proj h3 .marks .team{ margin: 0; }
+#card-biz{ display: block; padding: 1.4rem 1.6rem; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+#card-biz .txt{ display: grid; gap: 0.2rem; }
+#card-biz h3{ margin: 0 0 0.4rem; font-size: 1.5rem; line-height: 1.15; }
+.ptabs{ display: flex; width: fit-content; max-width: 100%; justify-self: start; align-self: flex-start; gap: 0.25rem; margin-top: 1.1rem; padding: 0.25rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.ptabs button{ font: 600 0.88rem var(--body); padding: 0.5rem 1.1rem; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; transition: background .2s ease, color .2s ease; }
+.ptabs button[aria-selected="true"]{ background: var(--ink); color: var(--bg); }
+.ptabs button:focus-visible{ outline: 2px solid var(--g2t, currentColor); outline-offset: 2px; }
+#v-projects[data-grp="tech"] #card-biz{ display: none !important; }
+#v-projects[data-grp="non"] :is(#card-case, #card-tms, #card-safety, #card-arms, #card-ds, #card-start){ display: none !important; }
+#v-projects:is([data-pick="case"], [data-pick="tms"], [data-pick="start"]) #card-ds{ display: none !important; }
+#ds .dsfigs{ align-items: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.1rem 0 0; }
+#ds .dsfigs figure{ margin: 0; }
+#ds .dsfigs img{ display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+#ds .dsfigs figcaption{ margin-top: 0.45rem; font-size: 0.82rem; opacity: 0.75; }
+@media (max-width: 640px){ #ds .dsfigs{ grid-template-columns: minmax(0, 1fr); } }
+#biz .swot{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+#biz .sw{ padding: 1.1rem 1.3rem; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+#biz .sw b{ display: flex; align-items: center; gap: 0.7rem; font-size: 1.05rem; margin-bottom: 0.6rem; }
+#biz .sw i{ display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; font: 700 0.95rem var(--body); font-style: normal; background: var(--ink); color: var(--bg); }
+#biz .sw.s i{ background: #8a6a3b; color: #fff; }
+#biz .sw.w i{ background: #b9a37a; color: #2b2418; }
+#biz .sw.o i{ background: #6f7f5a; color: #fff; }
+#biz .sw.t i{ background: #9b5a4a; color: #fff; }
+#biz .sw ul{ margin: 0; padding-left: 1.1rem; color: var(--muted); line-height: 1.55; font-size: 0.95rem; }
+#biz .sw li + li{ margin-top: 0.3rem; }
+@media (max-width: 640px){ #biz .swot{ grid-template-columns: minmax(0, 1fr); } }
+#vz2 .vzfb{ object-fit: contain; background: #fff; }
+.vz.live .vzfb{ display: none; }
 </style>
+
 
 
 
@@ -998,10 +1062,11 @@ header.top, header.top *, .pill, .pill[aria-current="page"], .pill[aria-current=
   </main>
 
   <!-- PROJECTS -->
-  <main class="view" id="v-projects" data-pick="" hidden>
-    <div class="vhead"><h2>Theory into practice</h2></div>
+  <main class="view" id="v-projects" data-pick="" data-grp="tech" hidden>
+    <div class="vhead"><h2>Theory into practice</h2>
+      <div class="ptabs" role="tablist" aria-label="Project type"><button type="button" role="tab" id="ptab-tech" data-g="tech" aria-selected="true">Technical</button><button type="button" role="tab" id="ptab-non" data-g="non" aria-selected="false">Non-technical</button></div></div>
 
-    <div class="casebar" id="bar-case" hidden><button class="btn ghost" type="button" data-close="case">Close</button></div>
+        <div class="casebar" id="bar-case" hidden><button class="btn ghost" type="button" data-close="case">Close</button></div>
     <article class="proj featured" id="card-case">
       <div class="vzwrap">
         <div class="vz" id="vz" role="img" aria-label="Interactive 3D model of the autonomous mobile robot. Drag to rotate it and tap a part to name it."><span class="b360" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>360°</span>
@@ -1192,7 +1257,7 @@ CPR = 1000, time = 10 s = 1/6 min
     <article class="proj tms-card" id="card-tms">
       <div class="pic tmsfig"><svg viewBox="0 0 640 380" role="img" aria-label="Black box diagram. Inputs: pedestrians, emergency vehicles, police, general vehicles, street vendors. Outputs: crosswalk signals, prior lane clearance, live traffic data, signal authorized, confiscation of goods."><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><text class="io" x="4" y="52">Pedestrians</text><line class="ln" x1="4" y1="60" x2="214" y2="60" marker-end="url(#ar)"/><text class="io" x="4" y="114">Emergency vehicles</text><line class="ln" x1="4" y1="122" x2="214" y2="122" marker-end="url(#ar)"/><text class="io" x="4" y="176">Police</text><line class="ln" x1="4" y1="184" x2="214" y2="184" marker-end="url(#ar)"/><text class="io" x="4" y="238">General vehicles</text><line class="ln" x1="4" y1="246" x2="214" y2="246" marker-end="url(#ar)"/><text class="io" x="4" y="300">Street vendors</text><line class="ln" x1="4" y1="308" x2="214" y2="308" marker-end="url(#ar)"/><text class="io" x="636" y="52" text-anchor="end">Crosswalk signals</text><line class="ln" x1="426" y1="60" x2="632" y2="60" marker-end="url(#ar)"/><text class="io" x="636" y="114" text-anchor="end">Prior lane clearance</text><line class="ln" x1="426" y1="122" x2="632" y2="122" marker-end="url(#ar)"/><text class="io" x="636" y="176" text-anchor="end">Live traffic data</text><line class="ln" x1="426" y1="184" x2="632" y2="184" marker-end="url(#ar)"/><text class="io" x="636" y="238" text-anchor="end">Signal authorized</text><line class="ln" x1="426" y1="246" x2="632" y2="246" marker-end="url(#ar)"/><text class="io" x="636" y="300" text-anchor="end">Confiscation of goods</text><line class="ln" x1="426" y1="308" x2="632" y2="308" marker-end="url(#ar)"/><rect class="bx" x="218" y="24" width="204" height="300" rx="16"/><text class="bt" x="320" y="164" text-anchor="middle">Smart Traffic</text><text class="bt" x="320" y="188" text-anchor="middle">Management</text><text class="bt" x="320" y="212" text-anchor="middle">System</text><text class="hd" x="4" y="16">INPUT</text><text class="hd" x="636" y="16" text-anchor="end">OUTPUT</text></svg><p class="cap">Black box diagram</p></div>
       <div class="txt">
-        <h3><span class="team"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/></svg>Team project</span>Smart Traffic Management System</h3>
+        <h3><span class="marks"><span class="team"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/></svg>Team project</span><span class="team"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Design thinking</span></span>Smart Traffic Management System</h3>
         <dl class="qp">
           <div><dt>The question</dt><dd>How can an ambulance or fire engine get through congested roads faster, without making the road less safe for everyone else?</dd></div>
           <div><dt>The proposal</dt><dd>An Emergency Driver App that requests priority signals and a cleared route ahead of the vehicle.</dd></div>
@@ -1238,14 +1303,101 @@ CPR = 1000, time = 10 s = 1/6 min
       </div>
     </details>
 
+    <article class="proj featured" id="card-safety">
+      <div class="vzwrap">
+        <div class="vz" id="vz2" role="img" aria-label="Interactive 3D model of the wearable: a smoked case holding a round display, GPS module, IMU, microcontroller, battery, heart-rate sensor and an SOS button. Drag to rotate it and tap a part to name it."><span class="b360" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>360°</span>
+          <img decoding="async" class="vzfb" src="media/safety/methodology.jpg" alt="The wearable system: a watch with GPS, heart-rate and motion sensors, an SOS button, a battery and a display, plus a chest camera unit." loading="lazy">
+        </div>
+        <p class="vzdesc" id="vzdesc2" hidden aria-live="polite"></p>
+      </div>
+      <div class="txt">
+        <h3><span class="team"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/></svg>Team project</span>IoT wearable for personal safety</h3>
+        <dl class="qp">
+          <div><dt>The question</dt><dd>How can someone in danger call for help, share where they are and leave proof, when pressing one button is all they can manage?</dd></div>
+          <div><dt>The proposal</dt><dd>A smartwatch-style wearable with an SOS button and a chest camera. It sends live location, health readings and video to the cloud, and on to family and police.</dd></div>
+          <div><dt>Where it stands</dt><dd>Literature reviewed, system designed, and a first prototype sends SOS alerts and stores camera data in the cloud.</dd></div>
+        </dl>
+        <div><button class="btn" type="button" id="safetybtn" aria-controls="safety">Know more</button></div>
+      </div>
+    </article>
+
+    <div class="casebar" id="bar-safety"><button class="btn ghost" type="button" data-close="safety">Close</button></div>
+    <div id="safety">
+      <div class="started">
+        <p>IoT-based wearable devices for personal safety.</p>
+      </div>
+      <h3 class="sec">The problem</h3>
+      <p class="lead">Most personal safety devices wait for the victim to act, and few can reach the police or family on their own. The project asks how a wearable can raise the alarm, record evidence and share a live location from a single press.</p>
+      <h3 class="sec">What it should do</h3>
+      <div class="card tbwrap"><table class="ftab"><tbody><tr><th scope="row">Pre-emergency alerts</th><td>Warn contacts before a situation turns serious</td></tr><tr><th scope="row">Immediate SOS response</th><td>One press starts the alarm and the camera</td></tr><tr><th scope="row">Live tracking</th><td>GPS location sent as the user moves</td></tr><tr><th scope="row">Evidence capture and upload</th><td>Video is recorded and uploaded to the cloud at intervals</td></tr><tr><th scope="row">Response coordination</th><td>Family and authorities receive the same evidence at once</td></tr></tbody></table></div>
+      <h3 class="sec">What the literature showed</h3>
+      <p class="lead">Thirty papers on wearables, smart protective gear, LoRa networks, speech-based danger detection and video transmission were reviewed. Seven gaps shaped the design:</p>
+      <ul class="plainlist"><li>Alerts that start automatically and accurately, with less human action.</li><li>No clear comparison with similar devices, and little on implementation challenges.</li><li>Machine-learning methods on small devices are not evaluated well enough, including their computing cost.</li><li>Speech-based detection struggles with differences between speakers.</li><li>LoRa links have limits in range, scale and robustness.</li><li>Little discussion of cost or long-term impact.</li></ul>
+      <h3 class="sec">How it is built</h3>
+      <p class="lead">Three modules are built and tested side by side, then joined: a watch, a chest camera and a phone app, with a cloud server behind them.</p>
+      <figure class="safefig"><img decoding="async" loading="lazy" src="media/safety/methodology.jpg" alt="Methodology diagram: a watch with GPS, heart-rate, motion sensors, button, battery and display; a camera unit with its own microcontroller and battery; and a phone app."><figcaption>The watch carries GPS, heart rate, motion sensing, an SOS button and a display. The camera unit has its own controller and battery.</figcaption></figure>
+      <div class="card tbwrap"><table class="ftab"><tbody><tr><th scope="row">Wearable</th><td>SOS button, pulse and temperature sensors, microphone, camera, GPS and a microcontroller</td></tr><tr><th scope="row">Cloud server</th><td>Stores incident data and gives police and family secure access</td></tr><tr><th scope="row">Mobile app</th><td>Sets up the device, shows alerts and reads data from the cloud</td></tr></tbody></table></div>
+      <h3 class="sec">The software</h3>
+      <div class="card tbwrap"><table class="ftab"><tbody><tr><th scope="row">Firmware</th><td>Runs the sensors, GPS and camera, talks to the phone and cloud over Bluetooth and Wi-Fi, and manages power to stretch battery life</td></tr><tr><th scope="row">Mobile and web app</th><td>Sets up the device, shows alerts and lets family and authorities see incident data</td></tr><tr><th scope="row">Backend and cloud</th><td>Firebase. Storage receives the camera's photos and keeps them for secure access, with authentication and a database alongside</td></tr><tr><th scope="row">Testing</th><td>Each module is tested alone, then together, including the Bluetooth and Wi-Fi links. Tests with real users are planned</td></tr></tbody></table></div>
+      <h3 class="sec">What works so far</h3>
+      <div class="card tbwrap"><table class="ftab"><tbody><tr><th scope="row">Microcontroller</th><td>Dual-core, Wi-Fi enabled, links the sensors, camera and cloud</td></tr><tr><th scope="row">GPS module</th><td>Location updates at 10 Hz</td></tr><tr><th scope="row">Camera module</th><td>Dual-core processor, records when the SOS button is pressed</td></tr><tr><th scope="row">Power</th><td>3.7 V rechargeable lithium-ion battery</td></tr></tbody></table></div>
+      <p class="lead" style="margin-top:1rem">The first prototype raises the SOS alert and uploads the camera's photos to Firebase Storage. More than a hundred test photos, about 80 KB each, were uploaded this way.</p>
+      <figure class="safefig"><img decoding="async" loading="lazy" src="media/safety/storage.jpg" alt="Firebase Storage console showing a photos folder with photo1.jpg to photo106.jpg, each about 81 KB, and a preview of photo4.jpg taken by the camera unit."><figcaption>Camera photos uploaded to Firebase Storage, each about 81 KB. The preview shows one taken by the camera unit.</figcaption></figure>
+      <h3 class="sec">What comes next</h3>
+      <p class="lead">Danger detection that starts an alert without a button press, and a faster network path for incident data: image compression, encryption, file-transfer tuning and packet routing. Heart rate and blood-oxygen sensing, and testing with real users, follow.</p>
+    </div>
+
     <article class="proj" id="card-arms">
       <div class="pic"><video controls autoplay muted loop preload="auto" playsinline poster="media/arms-poster.jpg"><source src="media/arms-sim.mp4" type="video/mp4"></video></div>
       <div class="txt">
-        <span class="tag">Simulation concept</span>
         <h3><span class="team"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/></svg>Team project</span>Assistive Arm Unit</h3>
-        <p>A concept for a wearable backpack with four robotic arms. In the motion simulation the arms reach out and move blocks between two platforms. Nothing has been built yet.</p>
+        <p>A concept for a multiple arms. In the motion simulation the arms reach out and move blocks between two platforms.</p>
       </div>
     </article>
+
+    <article class="proj" id="card-ds">
+      <div class="pic"><img class="fill" decoding="async" loading="lazy" src="media/ds/results.jpg" alt="Bar chart of R squared scores: ANN 0.61, Random Forest 0.61 and KNN 0.53."></div>
+      <div class="txt">
+        <h3><span class="team"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/></svg>Team project</span>Data science case study</h3>
+        <dl class="qp">
+          <div><dt>The question</dt><dd>Can machine learning learn from vibration and sensor data to spot faults in a rotating shaft supported by bearings?</dd></div>
+          <div><dt>The approach</dt><dd>Cleaned the data, removed outliers and weak columns, then tuned and compared Random Forest, a neural network and k-nearest neighbours.</dd></div>
+          <div><dt>What it showed</dt><dd>The neural network and Random Forest scored about the same (R² 0.61). KNN was lower (0.53).</dd></div>
+        </dl>
+        <div><button class="btn" type="button" id="dsbtn" aria-controls="ds">Know more</button></div>
+      </div>
+    </article>
+    <div class="casebar" id="bar-ds"><button class="btn ghost" type="button" data-close="ds">Close</button></div>
+    <div id="ds">
+      <h3 class="sec">The brief</h3>
+      <p class="lead">A shaft is driven by an AC motor at a constant 2000 RPM and carries a 6000 lb radial load. Four double-row bearings support it, and accelerometers watch their vibration. The goal was to build machine-learning models for bearing fault detection with Random Forest, a neural network (ANN) and k-nearest neighbours (KNN).</p>
+      <h3 class="sec">The data</h3>
+      <p class="lead">The dataset in our analysis has the unit number, time in cycles, three operational settings and twenty-one sensor readings per row.</p>
+      <h3 class="sec">Preparing it</h3>
+      <div class="card tbwrap"><table class="ftab"><tbody>
+        <tr><th scope="row">Missing values</th><td>Checked every column. None were missing</td></tr>
+        <tr><th scope="row">Outliers</th><td>Found with box plots and removed using z-scores</td></tr>
+        <tr><th scope="row">Time series</th><td>Plotted the sensor readings over cycles, with a rolling mean to see the trend</td></tr>
+        <tr><th scope="row">Correlation</th><td>Used a correlation matrix to find columns with no useful relationship, then dropped them</td></tr>
+      </tbody></table></div>
+      <div class="dsfigs"><figure><img decoding="async" loading="lazy" src="media/ds/outliers-before.jpg" alt="Box plots of every numeric column before outlier removal"><figcaption>Box plots before removing outliers</figcaption></figure><figure><img decoding="async" loading="lazy" src="media/ds/outliers-after.jpg" alt="Box plots of every numeric column after outlier removal"><figcaption>Box plots after removing outliers</figcaption></figure></div>
+      <div class="dsfigs"><figure><img decoding="async" loading="lazy" src="media/ds/timeseries.jpg" alt="Line chart of sensor readings over time cycles"><figcaption>Sensor readings over cycles</figcaption></figure><figure><img decoding="async" loading="lazy" src="media/ds/rolling.jpg" alt="Line chart of the rolling mean of sensor readings over time cycles"><figcaption>Rolling mean of the same readings</figcaption></figure></div>
+      <div class="dsfigs"><figure><img decoding="async" loading="lazy" src="media/ds/corr-before.jpg" alt="Correlation heatmap of all columns"><figcaption>Correlation matrix at the start</figcaption></figure><figure><img decoding="async" loading="lazy" src="media/ds/corr-after.jpg" alt="Correlation heatmap after dropping unwanted columns"><figcaption>After dropping the unwanted columns</figcaption></figure></div>
+      <h3 class="sec">The three models</h3>
+      <div class="card tbwrap"><table class="ftab"><tbody>
+        <tr><th scope="row">KNN</th><td>Simple, with no strong assumption about the data. Predicts from the nearest examples</td></tr>
+        <tr><th scope="row">ANN</th><td>Layers of connected nodes that learn complex, non-linear patterns</td></tr>
+        <tr><th scope="row">Random Forest</th><td>Many decision trees combined. Resists overfitting and needs little tuning</td></tr>
+      </tbody></table></div>
+      <h3 class="sec">Tuning and results</h3>
+      <p class="lead">Settings were tuned for each model: a Random Forest of 100 trees with depth 10, a neural network with two layers of 30 nodes and tanh activation, and KNN with 9 neighbours.</p>
+      <div class="card tbwrap"><table class="ftab"><tbody>
+        <tr><th scope="row">ANN</th><td>R² 0.613 · mean squared error 1830</td></tr>
+        <tr><th scope="row">Random Forest</th><td>R² 0.606 · mean squared error 1862</td></tr>
+        <tr><th scope="row">KNN</th><td>R² 0.530 · mean squared error 2221</td></tr>
+      </tbody></table></div>
+      <p class="lead" style="margin-top:1rem">The ANN edged out Random Forest, and KNN was clearly weaker. Scores around 0.6 mean the models explain a little over half of the variation, so there was room to improve.</p>
+    </div>
 
     <article class="proj" id="card-start">
       <div class="pic"><img class="fill" decoding="async" loading="lazy" src="media/agri-robot.jpg" alt="A four-wheeled hobby robot with red wheels, a black front leveller and a white servo gripper, working on a bed of soil."></div>
@@ -1281,6 +1433,43 @@ CPR = 1000, time = 10 s = 1/6 min
       </div>
     </article>
     </div>
+    </div>
+
+        <article class="proj" id="card-biz">
+      <div class="txt">
+        <h3><span class="team"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/></svg>Team project</span>Business case study: Domino's Pizza</h3>
+        <dl class="qp">
+          <div><dt>The question</dt><dd>How did a pizza chain on the edge of closing become a global delivery brand?</dd></div>
+          <div><dt>The approach</dt><dd>A group case study that followed the company through its early crises, then analysed its strategy, its strengths and weaknesses, its setbacks and its move online.</dd></div>
+          <div><dt>What it shows</dt><dd>Owning up to quality problems, overhauling the recipe and investing early in online ordering turned the company around.</dd></div>
+        </dl>
+        <div><button class="btn" type="button" id="bizbtn" aria-controls="biz">Know more</button></div>
+      </div>
+    </article>
+    <div class="casebar" id="bar-biz"><button class="btn ghost" type="button" data-close="biz">Close</button></div>
+    <div id="biz">
+      <h3 class="sec">The company</h3>
+      <p class="lead">Domino's is one of the largest pizza chains in the world, with over 17,000 stores in more than 90 countries as of 2021. Its mission is to be the best pizza delivery company in the world, built on franchisees and team members, strong store support and good store operations.</p>
+      <h3 class="sec">SWOT analysis</h3>
+      <div class="swot">
+        <div class="sw s"><b><i>S</i>Strengths</b><ul><li>Strong brand recognition</li><li>Strong digital presence: online ordering and delivery tracking</li><li>Steady growth in revenue and store count</li></ul></div>
+        <div class="sw w"><b><i>W</i>Weaknesses</b><ul><li>The franchise model lets service quality vary between stores</li><li>The menu is narrow compared with some rivals</li></ul></div>
+        <div class="sw o"><b><i>O</i>Opportunities</b><ul><li>A growing global pizza market, especially in emerging markets</li><li>Rising demand for healthier choices</li><li>Backward integration: sourcing ingredients directly from suppliers</li></ul></div>
+        <div class="sw t"><b><i>T</i>Threats</b><ul><li>A highly competitive industry</li><li>Negative publicity, legal disputes and franchisee relations</li><li>Cultural and regulatory hurdles in new countries</li></ul></div>
+      </div>
+      <h3 class="sec">Setbacks and how they were solved</h3>
+      <p class="lead">Domino's once had a poor reputation for taste and quality, and also had to manage a huge supply chain and invest in digital technology. Viral videos of food mishandling and lawsuits added to the damage. The responses the study identified:</p>
+      <div class="card tbwrap"><table class="ftab"><tbody>
+        <tr><th scope="row">Admitting mistakes</th><td>Owning up publicly to the quality criticism</td></tr>
+        <tr><th scope="row">Recipe overhaul</th><td>Rebuilding the product itself</td></tr>
+        <tr><th scope="row">Quality assurance</th><td>Tighter control across stores</td></tr>
+        <tr><th scope="row">Marketing and community</th><td>A new campaign and local engagement</td></tr>
+        <tr><th scope="row">Digital innovation</th><td>Investing in online ordering and technology</td></tr>
+      </tbody></table></div>
+      <h3 class="sec">Catching up with trends</h3>
+      <p class="lead">Domino's moved early into online ordering, then launched a mobile app, order tracking and a 3D pizza builder. It widened delivery with Hotspots and third-party platforms and focused on speed. The study links this shift to higher sales, more customer engagement and new markets.</p>
+      <h3 class="sec">Conclusion</h3>
+      <p class="lead">Domino's shows how innovation, adaptability and a focus on the customer can turn a struggling brand into a global leader in food delivery.</p>
     </div>
   </main>
 
@@ -1565,14 +1754,13 @@ CPR = 1000, time = 10 s = 1/6 min
   }
   function spread(o, v) { o.userData.base = o.position.clone(); o.userData.sp = v; return o; }
 
-  /* aluminium extrusion ring with corner gussets */
+  /* aluminium extrusion ring (the L-clamps are a separate part below) */
   function ring(y) {
     return function (g) {
-      var m = mat(AL, { metalness: 0.45, roughness: 0.42 }), bm = mat(0x6b737b, { metalness: 0.3 });
+      var m = mat(AL, { metalness: 0.45, roughness: 0.42 });
       [-1, 1].forEach(function (s) {
         g.add(box(W - 6, 3, 3, m, 0, y, s * (D / 2 - 1.5)));
         g.add(box(3, 3, D - 6, m, s * (W / 2 - 1.5), y, 0));
-        [-1, 1].forEach(function (t) { g.add(box(2.4, 2.4, 2.4, bm, t * (W / 2 - 4.6), y - 2.6, s * (D / 2 - 4.6))); });
       });
     };
   }
@@ -1636,6 +1824,27 @@ CPR = 1000, time = 10 s = 1/6 min
   });
   part('deck', V(0, -3, 0), deck(RY.base + 1.5 + 0.3));
   part('frame', V(0, -8, 0), ring(RY.base));
+
+  /* 32 aluminium L-clamps: eight at each of four levels (on and under the base ring, under the middle ring, under the top ring).
+     Each corner takes two, one on each rail, with a vertical plate on the rail and a flange turned inward. */
+  part('clamp', V(0, 0, 0), function (g) {
+    var cm = mat(0x59616a, { metalness: 0.5, roughness: 0.38 });
+    var RX = D / 2 - 1.5, PX = W / 2 - 1.5;            /* rail centre lines: z = +-RX (x-rails), x = +-PX (z-rails) */
+    [[RY.top, -1, 13], [RY.mid, -1, 2], [RY.base, 1, -8], [RY.base, -1, -8]].forEach(function (lv) {
+      var y = lv[0], dir = lv[1], ex = lv[2];
+      [1, -1].forEach(function (sz) { [1, -1].forEach(function (sx) {
+        var hx = V(sx * 4, ex + dir * 2.5, sz * 4);
+        var a = new T.Group();                         /* clamp on the x-rail (front or back) */
+        a.add(box(2.8, 2.6, 0.5, cm, sx * (PX - 3.6), y, sz * (RX - 1.75)));
+        a.add(box(2.8, 0.5, 2.0, cm, sx * (PX - 3.6), y + dir * 1.05, sz * (RX - 2.7)));
+        g.add(spread(a, hx));
+        var b = new T.Group();                         /* clamp on the z-rail (left or right) */
+        b.add(box(0.5, 2.6, 2.8, cm, sx * (PX - 1.75), y, sz * (RX - 3.6)));
+        b.add(box(2.0, 0.5, 2.8, cm, sx * (PX - 2.7), y + dir * 1.05, sz * (RX - 3.6)));
+        g.add(spread(b, hx));
+      }); });
+    });
+  });
 
   /* 18 black countersunk screws: six on each acrylic deck; each lifts clear of its deck when the model comes apart */
   part('screw', V(0, 0, 0), function (g) {
@@ -1706,6 +1915,7 @@ CPR = 1000, time = 10 s = 1/6 min
     lidar: ['LiDAR', '2D LiDAR with a 360° scan.'],
     deck: ['Acrylic decks', 'Roof, payload shelf and electronics base.'],
     screw: ['Screws', 'Eighteen black countersunk screws, six holding each acrylic deck to the frame.'],
+    clamp: ['L-clamps', 'Thirty-two aluminium L-clamps join the rails to the corner posts, eight at each of four levels.'],
     frame: ['Aluminium frame', 'Extrusion rings and corner posts, sized around a 300 × 300 × 150 mm payload.'],
     battery: ['Battery', 'The orange battery pack, sitting on the base deck.'],
     pi: ['Raspberry Pi 5', 'Runs ROS 2 for SLAM and custom navigation nodes.'],
@@ -1714,8 +1924,8 @@ CPR = 1000, time = 10 s = 1/6 min
     wheel: ['Drive wheels', 'Ø140 mm wheels, differential drive.'],
     caster: ['Front caster', 'A single caster at the front keeps the base level while the drive wheels steer.']
   };
-  var order = ['lidar', 'deck', 'screw', 'frame', 'battery', 'pi', 'driver', 'motor', 'wheel', 'caster'];
-  var shortName = { lidar: 'LiDAR', deck: 'Acrylic deck', screw: 'Screws × 18', frame: 'Aluminium frame', battery: 'Battery', pi: 'Raspberry Pi 5', driver: 'Driver board', motor: 'Gear motor', wheel: 'Drive wheel', caster: 'Caster' };
+  var order = ['lidar', 'deck', 'screw', 'clamp', 'frame', 'battery', 'pi', 'driver', 'motor', 'wheel', 'caster'];
+  var shortName = { lidar: 'LiDAR', deck: 'Acrylic deck', screw: 'Screws × 18', clamp: 'L-clamps × 32', frame: 'Aluminium frame', battery: 'Battery', pi: 'Raspberry Pi 5', driver: 'Driver board', motor: 'Gear motor', wheel: 'Drive wheel', caster: 'Caster' };
   var BASE_PITCH = 0.22, userYaw = 0, userPitch = 0, sel = null, clk = 0, pauseUntil = 0, nowS = 0;
   var descEl = document.getElementById('vzdesc'), noteEl = document.getElementById('vznote');
   if (noteEl) noteEl.hidden = false;
@@ -1734,7 +1944,7 @@ CPR = 1000, time = 10 s = 1/6 min
   var labBox = document.createElement('div'); labBox.className = 'vzlabs'; host.appendChild(labBox);
   function repObj(tag) {
     var g = parts.filter(function (q) { return q.userData.tag === tag; })[0];
-    return (tag === 'motor' || tag === 'wheel') ? g.children[1] : ((tag === 'caster' || tag === 'screw') ? g.children[0] : g);
+    return (tag === 'motor' || tag === 'wheel') ? g.children[1] : ((tag === 'caster' || tag === 'screw' || tag === 'clamp') ? g.children[0] : g);
   }
   var labs = order.map(function (tag) {
     var el = document.createElement('div'); el.className = 'vzlab'; el.textContent = shortName[tag]; labBox.appendChild(el);
@@ -1845,6 +2055,326 @@ CPR = 1000, time = 10 s = 1/6 min
 })();
 </script>
 <script>
+/* ---- 3D model of the wearable: a smoked case with its seven parts inside (units are mm) ---- */
+(function () {
+  var host = document.getElementById('vz2');
+  if (!host) return;
+  var started = false;
+  function whenThree(cb) {
+    if (window.THREE) return cb();
+    var s = document.querySelector('script[src*="three.min.js"]');
+    if (!s) { s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.async = true; document.head.appendChild(s); }
+    s.addEventListener('load', function () { cb(); });
+  }
+  function load() { if (started) return; started = true; whenThree(boot); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '400px' });
+    io.observe(host);
+  } else { load(); }
+  function boot() {
+  if (!window.THREE) return;
+  var T = THREE, renderer;
+  try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.setClearColor(0x000000, 0);
+  host.appendChild(renderer.domElement);
+
+  var scene = new T.Scene();
+  var camera = new T.PerspectiveCamera(30, 0.8, 1, 900);
+  scene.add(new T.HemisphereLight(0xffffff, 0xcfc4ae, 0.7));
+  var key = new T.DirectionalLight(0xffffff, 0.75); key.position.set(60, 140, 90); scene.add(key);
+  var fill = new T.DirectionalLight(0xbfd8ff, 0.4); fill.position.set(-90, 40, -60); scene.add(fill);
+
+  var pivot = new T.Group(); scene.add(pivot);
+  var root = new T.Group(); root.position.y = -11; pivot.add(root);
+
+  function mat(c, o) { return new T.MeshStandardMaterial(Object.assign({ color: c, metalness: 0.2, roughness: 0.55 }, o || {})); }
+  function box(w, h, d, m, x, y, z) { var o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x || 0, y || 0, z || 0); return o; }
+  function cyl(rt, rb, h, m, x, y, z, seg) { var o = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg || 40), m); o.position.set(x || 0, y || 0, z || 0); return o; }
+  function V(x, y, z) { return new T.Vector3(x, y, z); }
+  var parts = [];
+  function part(tag, ex, build) {
+    var g = new T.Group(); g.userData.tag = tag; g.userData.ex = ex; g.userData.hl = 0;
+    build(g); root.add(g);
+    g.traverse(function (o) { if (o.isMesh) o.userData.part = g; });
+    parts.push(g); return g;
+  }
+
+  /* rounded rectangle with holes, extruded upward from y0 */
+  function rr(w, d, r) {
+    var s = new T.Shape(), x = w / 2, y = d / 2;
+    s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0, false);
+    s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2, false);
+    s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI, false);
+    s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5, false);
+    return s;
+  }
+  function hole(cx, cy, r) { var p = new T.Path(); p.absarc(cx, cy, r, 0, Math.PI * 2, true); return p; }
+  function slab(shape, y0, h, m) {
+    var g = new T.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, curveSegments: 28 });
+    g.rotateX(-Math.PI / 2);
+    var o = new T.Mesh(g, m); o.position.y = y0; return o;
+  }
+  function circ(r) { var s = new T.Shape(); s.absarc(0, 0, r, 0, Math.PI * 2, false); return s; }
+  function spread(o, vv) { o.userData.base = o.position.clone(); o.userData.sp = vv; return o; }
+  var CR = 40, WALL = 2.5;            /* case radius and wall */
+
+  /* ---- parts, bottom to top ---- */
+  part('case', V(0, -18, 0), function (g) {            /* base plate with a window for the pulse sensor */
+    var s = circ(CR); s.holes.push(hole(0, 0, 5.6));
+    g.add(slab(s, 0, 2, mat(0x20252a, { roughness: 0.5, metalness: 0.4 })));
+  });
+  part('hr', V(0, -6, 0), function (g) {
+    var u = new T.Group();
+    u.add(cyl(8, 8, 1.6, mat(0x14171a), 0, 0, 0, 40));
+    var hs = new T.Shape(); hs.moveTo(0, -3.4); hs.bezierCurveTo(-1, -2.4, -5, -0.4, -5, 2); hs.bezierCurveTo(-5, 4, -2.4, 4.8, 0, 2.6); hs.bezierCurveTo(2.4, 4.8, 5, 4, 5, 2); hs.bezierCurveTo(5, -0.4, 1, -2.4, 0, -3.4);
+    var hg = new T.ShapeGeometry(hs); hg.rotateX(-Math.PI / 2);
+    var h = new T.Mesh(hg, mat(0xf3f1ea, { roughness: 0.8 })); h.position.y = 0.82; u.add(h);
+    u.add(box(3.2, 1.6, 3.2, mat(0x2a3a30, { roughness: 0.3 }), 0, 1.5, 0));
+    u.add(box(1.6, 0.3, 1.6, mat(0xb52a2a), 0, 2.4, 0));
+    [-2.54, 0, 2.54].forEach(function (px) { u.add(box(0.7, 3.6, 0.7, mat(0xd4a843, { metalness: 0.7, roughness: 0.3 }), px, -2.6, -5.2)); });
+    u.rotation.x = Math.PI;                              /* sensor face looks down, at the wrist */
+    u.position.set(0, 3.4, 0); g.add(u);
+  });
+  part('battery', V(0, 10, 0), function (g) {
+    var y = 10;                                          /* 60 mm long, along the 12 to 6 o'clock line */
+    g.add(box(38, 8, 60, mat(0xc9ced3, { metalness: 0.65, roughness: 0.35 }), 0, y, 0));
+    g.add(box(38.2, 8.2, 7, mat(0xe8b923, { roughness: 0.5 }), 0, y, -26.5));
+    g.add(box(6, 0.1, 34, mat(0x39414a, { roughness: 0.6 }), 0, y + 4.03, 4));
+    g.add(box(0.8, 0.8, 4, mat(0xc62828), 3, y + 1, 32));
+    g.add(box(0.8, 0.8, 4, mat(0x15181b), 1, y + 1, 32));
+    g.add(box(5, 2.6, 2.6, mat(0xf4f4f0), 2, y + 1, 35));
+  });
+
+  var PY = 14.9;                                         /* circuit-board centre height */
+  function pcb(w, d, c) { return box(w, 1.6, d, mat(c, { roughness: 0.5 }), 0, 0, 0); }
+  part('gps', V(-8, 24, -4), function (g) {
+    var u = new T.Group(); u.position.set(-3, PY, -13);
+    u.add(pcb(36, 24, 0x1d4fb3));
+    u.add(box(12, 1.8, 12, mat(0xd2d6db, { metalness: 0.7, roughness: 0.3 }), 1, 1.7, 2));
+    u.add(cyl(0.9, 0.9, 0.3, mat(0xc62828), -2.5, 2.7, 4.5, 16));
+    u.add(box(2.6, 1.8, 20, mat(0xe5c100, { roughness: 0.5 }), -16.5, 1.7, 0));
+    var sma = cyl(1.3, 1.3, 3.6, mat(0xd4a843, { metalness: 0.75, roughness: 0.3 }), 8, 1.8, -13.5, 20); sma.rotation.x = Math.PI / 2; u.add(sma);
+    u.add(box(7, 2.2, 5, mat(0xc4c8cd, { metalness: 0.7, roughness: 0.35 }), 10, 1.5, 8.8));
+    u.add(box(4, 1, 4, mat(0x15181b), -8, 1.2, -7));
+    g.add(u);
+  });
+  part('imu', V(8, 24, 8), function (g) {
+    var u = new T.Group(); u.position.set(-17, PY, 15);
+    u.add(pcb(18, 18, 0x15181b));
+    u.add(box(8, 2.4, 4, mat(0xf4f4f0), 0, 2, -6.5));
+    u.add(box(5, 1, 5, mat(0x3a4048), -1, 1.3, 2));
+    u.add(box(3, 1, 2, mat(0xe5c100), 5, 1.3, 4));
+    [[-7, -7], [7, -7], [-7, 7], [7, 7]].forEach(function (p) { u.add(cyl(1.5, 1.5, 1.7, mat(0xd4a843, { metalness: 0.7, roughness: 0.3 }), p[0], 0.1, p[1], 20)); });
+    g.add(u);
+  });
+  part('mcu', V(8, 24, 6), function (g) {
+    var u = new T.Group(); u.position.set(16, PY, 14);
+    u.add(pcb(21, 17.8, 0x101215));
+    u.add(box(12, 1.4, 12.5, mat(0xc9cdd2, { metalness: 0.7, roughness: 0.3 }), -1.5, 1.5, 0));
+    u.add(box(9, 2.6, 7.4, mat(0xc4c8cd, { metalness: 0.75, roughness: 0.3 }), 6.5, 2, 0));
+    var gm = mat(0xd4a843, { metalness: 0.7, roughness: 0.3 });
+    for (var i = 0; i < 7; i++) { [-1, 1].forEach(function (s) { u.add(box(1.1, 0.2, 1, gm, -8.8 + i * 2.54, 0.85, s * 8.6)); }); }
+    g.add(u);
+  });
+  part('display', V(0, 38, 0), function (g) {
+    var y = 19;
+    g.add(cyl(20, 20, 2.4, mat(0x0b0d10, { roughness: 0.25, metalness: 0.4 }), 0, y, 0, 56));
+    g.add(cyl(18.3, 18.3, 2.5, mat(0x050607, { roughness: 0.15, metalness: 0.5 }), 0, 21.45, 0, 56));   /* glass rises into the window */
+    var sk = document.createElement('canvas'); sk.width = sk.height = 128; var sg = sk.getContext('2d'), gd = sg.createLinearGradient(0, 0, 128, 128);
+    gd.addColorStop(0, '#15181d'); gd.addColorStop(0.45, '#050607'); gd.addColorStop(1, '#0b0d10'); sg.fillStyle = gd; sg.fillRect(0, 0, 128, 128);
+    var skt = new T.CanvasTexture(sk); skt.encoding = T.sRGBEncoding;
+    var face = new T.Mesh(new T.CircleGeometry(18.3, 56), new T.MeshStandardMaterial({ map: skt, roughness: 0.1, metalness: 0.5 }));
+    face.rotation.x = -Math.PI / 2; face.position.y = 22.72; g.add(face);
+    g.add(box(7, 1.4, 5, mat(0xc4c8cd, { metalness: 0.7, roughness: 0.35 }), 22, y - 0.4, 0));
+    g.add(box(2, 0.5, 3.5, mat(0xd4a843, { metalness: 0.7 }), 25.2, y - 0.4, 0));
+  });
+  part('button', V(14, 0, 0), function (g) {           /* on the right flank, like a crown: the cap pokes through the wall */
+    var u = new T.Group(); u.position.set(32, 10, 0); u.rotation.z = -Math.PI / 2;
+    u.add(box(12, 1.4, 16, mat(0x1d4fb3, { roughness: 0.5 }), 0, 0, 0));
+    u.add(box(8, 3.2, 8, mat(0x14171a), 0, 2.3, 0));
+    u.add(cyl(1.6, 1.6, 1.5, mat(0xe5c100), 0, 4.65, 0, 20));
+    u.add(cyl(4.6, 4.6, 5, mat(0x0d0f12, { roughness: 0.35 }), 0, 7.9, 0, 32));
+    u.add(cyl(5.2, 5.2, 0.7, mat(0x23282d), 0, 5.55, 0, 32));
+    [-2.54, 0, 2.54].forEach(function (pz) { u.add(box(0.7, 3.2, 0.7, mat(0xd4a843, { metalness: 0.7, roughness: 0.3 }), -4.5, -2.2, pz)); });
+    g.add(u);
+  });
+  part('cover', V(0, 54, 0), function (g) {             /* top plate: a round window for the display, hour and minute ticks */
+    var s = circ(CR); s.holes.push(hole(0, 0, 18.6));
+    g.add(slab(s, 20.2, 2.5, mat(0x15191d, { roughness: 0.3, metalness: 0.3 })));
+    var ring = new T.Mesh(new T.RingGeometry(18.6, 19.8, 64), mat(0xb9a37a, { metalness: 0.7, roughness: 0.3, side: T.DoubleSide }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 22.76; g.add(ring);
+    var edge = new T.Mesh(new T.RingGeometry(CR - 1.6, CR - 0.6, 80), mat(0xb9a37a, { metalness: 0.7, roughness: 0.3, side: T.DoubleSide }));
+    edge.rotation.x = -Math.PI / 2; edge.position.y = 22.76; g.add(edge);
+    var tm = mat(0xd8cdb4, { roughness: 0.5 });
+    for (var i = 0; i < 60; i++) {
+      var a = i / 60 * Math.PI * 2, hr = i % 5 === 0, L = hr ? 4.2 : 1.8, r = 31.5;
+      var t = box(hr ? 1.3 : 0.55, 0.3, L, tm, Math.sin(a) * r, 22.9, Math.cos(a) * r); t.rotation.y = a; g.add(t);
+    }
+  });
+  part('case', V(0, 0, 0), function (g) {              /* smoked walls: the parts show through */
+    var s = circ(CR); s.holes.push(hole(0, 0, CR - WALL));
+    var geo = new T.ExtrudeGeometry(s, { depth: 18.2, bevelEnabled: false, curveSegments: 28 }); geo.rotateX(-Math.PI / 2);
+    var o = new T.Mesh(geo, mat(0x39424b, { transparent: true, opacity: 0.32, roughness: 0.2, metalness: 0.1, depthWrite: false, side: T.DoubleSide }));
+    o.position.y = 2; g.add(o);
+    var ln = new T.LineSegments(new T.EdgesGeometry(geo, 35), new T.LineBasicMaterial({ color: 0x8a96a2, transparent: true, opacity: 0.8 })); ln.position.y = 2; g.add(ln);
+  });
+
+  part('case', V(0, 0, 0), function (g) {              /* fixed lugs and spring bars at 12 and 6 o'clock */
+    var lm = mat(0x20252a, { roughness: 0.5, metalness: 0.4 }), bm = mat(0xc4c8cd, { metalness: 0.7, roughness: 0.3 });
+    [-1, 1].forEach(function (sz) {
+      [-1, 1].forEach(function (sx) { g.add(box(4, 14, 11, lm, sx * 13, 11, sz * 44.5)); });
+      var bar = cyl(0.9, 0.9, 22, bm, 0, 11, sz * 46, 16); bar.rotation.z = Math.PI / 2; g.add(bar);
+    });
+  });
+  part('strap', V(0, 0, 0), function (g) {
+    var sm = mat(0x4a3a2a, { roughness: 0.85, metalness: 0 });
+    [-1, 1].forEach(function (sz) {
+      var u = new T.Group();
+      u.add(box(22, 3, 17, sm, 0, 11, sz * 54.5));
+      u.add(box(22.2, 3.2, 1.2, mat(0x3a2d20, { roughness: 0.9 }), 0, 11, sz * 46.5));
+      u.position.set(0, 0, 0); g.add(spread(u, V(0, 0, sz * 14)));
+    });
+  });
+
+  var sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  var sx = sc.getContext('2d'), gr = sx.createRadialGradient(64, 64, 4, 64, 64, 62);
+  gr.addColorStop(0, 'rgba(20,28,40,0.30)'); gr.addColorStop(1, 'rgba(20,28,40,0)');
+  sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
+  var shadow = new T.Mesh(new T.PlaneGeometry(120, 120), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; root.add(shadow);
+
+  var info = {
+    cover: ['Top cover', 'A dark bezel with a round window for the display and hour and minute ticks.'],
+    button: ['SOS button', 'A push-button module on the side of the case, like a watch crown. One press starts the alarm and the camera.'],
+    display: ['Round display', 'A round screen under the top window.'],
+    gps: ['GPS module', 'A u-blox NEO-6M board with an antenna connector. It gives the live location.'],
+    imu: ['IMU', 'A motion sensor for sensing how the wearer is moving.'],
+    mcu: ['Microcontroller', 'A Seeed Studio XIAO ESP32-C3. It reads the sensors and talks to the phone and cloud over Wi-Fi and Bluetooth.'],
+    battery: ['Battery', 'A 3.7 V, 2000 mAh lithium-polymer pack.'],
+    hr: ['Heart-rate sensor', 'Sits over a window in the base so it can read the pulse at the wrist.'],
+    case: ['Case', 'A round smoked shell with a base plate that holds everything. A concept enclosure drawn for this model, not a built part.'],
+    strap: ['Strap', 'A simple band on spring bars between the lugs. Part of the concept drawing.']
+  };
+  var order = ['cover', 'button', 'display', 'gps', 'imu', 'mcu', 'battery', 'hr', 'case', 'strap'];
+  var shortName = { cover: 'Top cover', button: 'SOS button', display: 'Round display', gps: 'GPS module', imu: 'IMU', mcu: 'Microcontroller', battery: 'Battery', hr: 'Heart-rate sensor', 'case': 'Case', strap: 'Strap' };
+  var BASE_PITCH = 0.5, BASE_YAW = 0.4, userYaw = 0, userPitch = 0, sel = null, clk = 0, pauseUntil = 0, nowS = 0;
+  var descEl = document.getElementById('vzdesc2');
+  host.classList.add('live');
+
+  var A = 0.9, B = A + 1.9, C = B + 2.2, Dd = C + 1.9, END = Dd;
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function timeline(c) { return c < A ? 0 : c < B ? ease((c - A) / (B - A)) : c < C ? 1 : c < Dd ? 1 - ease((c - C) / (Dd - C)) : 0; }
+
+  var NS = 'http://www.w3.org/2000/svg', ov = document.createElementNS(NS, 'svg'); ov.setAttribute('class', 'vzov'); host.appendChild(ov);
+  var labBox = document.createElement('div'); labBox.className = 'vzlabs'; host.appendChild(labBox);
+  function repObj(tag) { return parts.filter(function (q) { return q.userData.tag === tag; })[0]; }
+  var labs = order.map(function (tag) {
+    var el = document.createElement('div'); el.className = 'vzlab'; el.textContent = shortName[tag]; labBox.appendChild(el);
+    var ln = document.createElementNS(NS, 'line'), dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '3'); ov.appendChild(ln); ov.appendChild(dot);
+    return { tag: tag, obj: repObj(tag), el: el, ln: ln, dot: dot, box: new T.Box3(), c: new T.Vector3(), w: 0, op: 0 };
+  });
+  function placeLabels(e) {
+    var opE = Math.max(0, Math.min(1, (e - 0.55) / 0.35)), sides = { l: [], r: [] };
+    labs.forEach(function (L) {
+      L.op = L.tag === sel ? 1 : opE;
+      var vis = L.op > 0.01;
+      L.el.style.visibility = vis ? 'visible' : 'hidden'; L.ln.style.display = L.dot.style.display = vis ? '' : 'none';
+      if (!vis) return;
+      L.el.style.opacity = L.op; L.ln.style.opacity = 0.75 * L.op; L.dot.style.opacity = L.op;
+      L.box.setFromObject(L.obj); L.box.getCenter(L.c); L.c.project(camera);
+      L.x = (L.c.x * 0.5 + 0.5) * cw; L.y = (-L.c.y * 0.5 + 0.5) * ch;
+      if (!L.w) L.w = L.el.offsetWidth;
+      (L.x < cw / 2 ? sides.l : sides.r).push(L);
+    });
+    ['l', 'r'].forEach(function (k) {
+      var prev = 6;
+      sides[k].sort(function (a, b) { return a.y - b.y; }).forEach(function (L) {
+        L.ly = Math.max(L.y, prev + 11); prev = L.ly + 12;
+        L.ex = k === 'l' ? 8 + L.w : cw - 8 - L.w;
+        L.el.style.top = (L.ly - 11) + 'px'; L.el.style.left = k === 'l' ? '8px' : 'auto'; L.el.style.right = k === 'r' ? '8px' : 'auto';
+        L.el.style.transformOrigin = k === 'l' ? 'left center' : 'right center';
+        L.ln.setAttribute('x1', L.ex); L.ln.setAttribute('y1', L.ly); L.ln.setAttribute('x2', L.x); L.ln.setAttribute('y2', L.y);
+        L.dot.setAttribute('cx', L.x); L.dot.setAttribute('cy', L.y);
+      });
+    });
+  }
+  function setSel(tag) {
+    sel = tag;
+    labs.forEach(function (L) { L.el.classList.remove('pop'); });
+    if (sel) {
+      var L = labs.filter(function (q) { return q.tag === sel; })[0];
+      void L.el.offsetWidth; L.el.classList.add('pop');
+      descEl.innerHTML = ''; var b = document.createElement('b'); b.textContent = info[sel][0] + '. '; descEl.appendChild(b); descEl.appendChild(document.createTextNode(info[sel][1])); descEl.hidden = false;
+    } else { descEl.textContent = ''; descEl.hidden = true; }
+  }
+  setSel(null);
+
+  var rc = new T.Raycaster(), ndc = new T.Vector2(), down = null;
+  host.addEventListener('pointerdown', function (e) {
+    down = { x: e.clientX, y: e.clientY, t: e.pointerType, moved: 0 };
+    pauseUntil = nowS + 1e6; host.classList.add('drag');
+    try { host.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  host.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y; down.x = e.clientX; down.y = e.clientY;
+    down.moved += Math.abs(dx) + Math.abs(dy);
+    userYaw += dx * 0.009;
+    if (down.t !== 'touch') userPitch = Math.max(-0.5, Math.min(0.6, userPitch + dy * 0.006));
+  });
+  function up(e) {
+    if (!down) return;
+    var tap = down.moved < 5; down = null; host.classList.remove('drag');
+    pauseUntil = nowS + (tap ? 4 : 2.5);
+    if (e.type !== 'pointerup' || !tap) return;
+    var r = renderer.domElement.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    rc.setFromCamera(ndc, camera);
+    var hits = rc.intersectObjects(root.children, true).filter(function (h) { return h.object.userData.part; });
+    if (!hits.length) { setSel(null); return; }
+    var solid = hits.filter(function (h) { return !h.object.material.transparent; });
+    var tag = (solid[0] || hits[0]).object.userData.part.userData.tag;
+    setSel(tag === sel ? null : tag);
+  }
+  host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
+
+  var cw = 0, ch = 0, last = 0, raf = 0, visible = false;
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; nowS = now / 1000;
+    var w = host.clientWidth, h = host.clientHeight;
+    if (w && (w !== cw || h !== ch)) { cw = w; ch = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    if (!cw) return;
+    if (!reduce && nowS > pauseUntil) clk = Math.min(END, clk + dt);
+    var e = timeline(clk);
+    pivot.rotation.set(BASE_PITCH + userPitch, BASE_YAW + userYaw, 0, 'YXZ');
+    parts.forEach(function (g) {
+      g.position.copy(g.userData.ex).multiplyScalar(e);
+      g.children.forEach(function (c) { if (c.userData.sp) c.position.copy(c.userData.base).addScaledVector(c.userData.sp, e); });
+      var tg = g.userData.tag === sel ? 1 : 0; g.userData.hl += (tg - g.userData.hl) * Math.min(1, dt * 9);
+      g.traverse(function (o) {
+        if (o.isMesh && o.material.emissive) { o.material.emissive.setHex(0x0e8f8a); o.material.emissiveIntensity = g.userData.hl * 0.75; }
+      });
+    });
+    shadow.position.y = -19 * e - 2; shadow.scale.setScalar(1 + 0.2 * e);
+    camera.position.set(0, 0, 340 + 80 * e);
+    camera.lookAt(0, 19 * e, 0);
+    renderer.render(scene, camera);
+    placeLabels(e);
+  }
+  function start() { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { var v = en[0].isIntersecting; if (v && !visible) { clk = 0; pauseUntil = 0; } visible = v; v ? start() : stop(); }, { threshold: 0.05 }).observe(host);
+  } else { visible = true; start(); }
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  }
+})();
+</script>
+<script>
 (function () {
   var d = document.getElementById('tms'), b = document.getElementById('tmsbtn');
   if (!d || !b) return;
@@ -1931,12 +2461,12 @@ CPR = 1000, time = 10 s = 1/6 min
   /* the Open buttons on the project cards pick which project the page shows */
   var pv = document.getElementById('v-projects');
   if (!pv) return;
-  [['casebtn', 'case'], ['tmsbtn', 'tms'], ['startbtn', 'start']].forEach(function (p) {
+  [['casebtn', 'case'], ['tmsbtn', 'tms'], ['startbtn', 'start'], ['safetybtn', 'safety'], ['bizbtn', 'biz'], ['dsbtn', 'ds']].forEach(function (p) {
     var b = document.getElementById(p[0]);
     if (!b) return;
     b.addEventListener('click', function () {
       pv.setAttribute('data-pick', p[1]);
-      var t = document.getElementById(p[1] === 'start' ? 'start' : 'card-' + p[1]);
+      var t = document.getElementById(p[1] === 'start' || p[1] === 'safety' || p[1] === 'biz' || p[1] === 'ds' ? p[1] : 'card-' + p[1]);
       if (t) t.scrollIntoView({ block: 'start', behavior: 'auto' });
     });
   });
@@ -1955,6 +2485,19 @@ CPR = 1000, time = 10 s = 1/6 min
       });
     });
   })();
+</script>
+<script>
+(function () {
+  /* Technical / Non-technical switch on the Projects page */
+  var pv = document.getElementById('v-projects'); if (!pv) return;
+  var tabs = pv.querySelectorAll('.ptabs button');
+  Array.prototype.forEach.call(tabs, function (b) {
+    b.addEventListener('click', function () {
+      pv.setAttribute('data-grp', b.getAttribute('data-g'));
+      Array.prototype.forEach.call(tabs, function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    });
+  });
+})();
 </script>
 
 </body></html>
