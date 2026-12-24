@@ -633,6 +633,7 @@ details.case > summary, details.case[open] > summary{ display: none; }
 #v-projects[data-pick="safety"] #safety{ animation: pickin .45s cubic-bezier(.2,.8,.2,1) both; scroll-margin-top: 4.6rem; }
 #bar-safety{ margin: 0.2rem 0 -2.4rem; }
 #v-projects[data-pick="safety"] #safety .started{ margin-top: 0.4rem; padding-top: 0.4rem; }
+#v-projects[data-pick="start"] #card-start{ display: none !important; }
 #v-projects[data-pick="start"] #start{ animation: pickin .45s cubic-bezier(.2,.8,.2,1) both; }
 #bar-start{ margin: 0.2rem 0 -2.4rem; }
 #v-projects[data-pick="start"] #start .started{ margin-top: 0.4rem; }
@@ -944,11 +945,22 @@ header.top, header.top *, .pill, .pill[aria-current="page"], .pill[aria-current=
 #card-biz{ display: block; padding: 1.4rem 1.6rem; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
 #card-biz .txt{ display: grid; gap: 0.2rem; }
 #card-biz h3{ margin: 0 0 0.4rem; font-size: 1.5rem; line-height: 1.15; }
+#card-film{ display: block; padding: 1.4rem 1.6rem; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); margin-top: 1.2rem; }
+#card-film .txt{ display: grid; gap: 0.5rem; }
+#card-film h3{ margin: 0 0 0.2rem; font-size: 1.5rem; line-height: 1.15; }
+#v-projects:not([data-pick=""]) #card-film{ display: none !important; }
 .ptabs{ display: flex; width: fit-content; max-width: 100%; justify-self: start; align-self: flex-start; gap: 0.25rem; margin-top: 1.1rem; padding: 0.25rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
 .ptabs button{ font: 600 0.88rem var(--body); padding: 0.5rem 1.1rem; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; transition: background .2s ease, color .2s ease; }
 .ptabs button[aria-selected="true"]{ background: var(--ink); color: var(--bg); }
 .ptabs button:focus-visible{ outline: 2px solid var(--g2t, currentColor); outline-offset: 2px; }
-#v-projects[data-grp="tech"] #card-biz{ display: none !important; }
+.ptabs{ gap: 1.6rem; padding: 0; border: 0; border-radius: 0; background: none; }
+.ptabs button{ padding: 0.3rem 0; border-radius: 0; background: none; color: var(--muted); font-weight: 500; font-size: 0.95rem; border-bottom: 2px solid transparent; transition: color .2s ease, border-color .2s ease; }
+.ptabs button:hover{ color: var(--ink); border-bottom-color: color-mix(in srgb, var(--beige, #D8C7A3) 55%, transparent); }
+.ptabs button[aria-selected="true"]{ background: none; color: var(--ink); font-weight: 700; border-bottom-color: var(--beige, #D8C7A3); }
+#v-projects[data-grp] article.proj{ animation: grpfade .3s ease both; }
+@keyframes grpfade{ from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce){ #v-projects[data-grp] article.proj{ animation: none; } }
+#v-projects[data-grp="tech"] :is(#card-biz, #card-film){ display: none !important; }
 #v-projects[data-grp="non"] :is(#card-case, #card-tms, #card-safety, #card-arms, #card-ds, #card-start){ display: none !important; }
 #v-projects:is([data-pick="case"], [data-pick="tms"], [data-pick="start"]) #card-ds{ display: none !important; }
 #ds .dsfigs{ align-items: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.1rem 0 0; }
@@ -1358,7 +1370,7 @@ CPR = 1000, time = 10 s = 1/6 min
     <article class="proj" id="card-ds">
       <div class="pic"><img class="fill" decoding="async" loading="lazy" src="media/ds/results.jpg" alt="Bar chart of R squared scores: ANN 0.61, Random Forest 0.61 and KNN 0.53."></div>
       <div class="txt">
-        <h3><span class="team"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/></svg>Team project</span>Data science case study</h3>
+        <h3><span class="team"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.2 4 2 4 4.8"/></svg>Team project</span>Bearing Fault Detection in a Rotating Shaft System</h3>
         <dl class="qp">
           <div><dt>The question</dt><dd>Can machine learning learn from vibration and sensor data to spot faults in a rotating shaft supported by bearings?</dd></div>
           <div><dt>The approach</dt><dd>Cleaned the data, removed outliers and weak columns, then tuned and compared Random Forest, a neural network and k-nearest neighbours.</dd></div>
@@ -1446,6 +1458,19 @@ CPR = 1000, time = 10 s = 1/6 min
         <div><button class="btn" type="button" id="bizbtn" aria-controls="biz">Know more</button></div>
       </div>
     </article>
+
+    <article class="proj" id="card-film">
+      <div class="txt">
+        <span class="tag">Technical Screen Acting elective</span>
+        <h3>Find Me, a short film</h3>
+        <dl class="qp">
+          <div><dt>The brief</dt><dd>Make a short film as a team for the end-semester project of the elective.</dd></div>
+          <div><dt>My part</dt><dd>I played the victim, the central role the story turns on, in a 29-minute comedy mystery.</dd></div>
+          <div><dt>Result</dt><dd>Graded A and judged the best film in the class.</dd></div>
+        </dl>
+        <div style="display:flex;flex-wrap:wrap;gap:0.3rem 1.2rem"><a class="vlink" href="https://drive.google.com/file/d/1rFlHTHHTF2XuNMFMhRPtlC4yKfhJjEnB/view?usp=drive_link" target="_blank" rel="noopener" style="color:var(--g2t);font-weight:600;border-bottom:1.5px solid var(--g2t);text-decoration:none">Watch the trailer</a><a class="vlink" href="https://drive.google.com/file/d/1B7L9lsfsSqakvAUjtqdjyGsbQz6AjUCk/view?usp=sharing" target="_blank" rel="noopener" style="color:var(--g2t);font-weight:600;border-bottom:1.5px solid var(--g2t);text-decoration:none">Full film</a></div>
+      </div>
+    </article>
     <div class="casebar" id="bar-biz"><button class="btn ghost" type="button" data-close="biz">Close</button></div>
     <div id="biz">
       <h3 class="sec">The company</h3>
@@ -1520,7 +1545,7 @@ CPR = 1000, time = 10 s = 1/6 min
   <!-- RESUME -->
   <main class="view" id="v-contact" hidden>
         <div class="card connect">
-      <div><p class="eyebrow">Get in touch</p><h3 style="margin-top:0.5rem">Let’s build something together.</h3></div>
+      <div><p class="eyebrow">Get in touch</p><h3 style="margin-top:0.5rem">Let’s build tomorrow together.</h3></div>
       <div class="mailrow">
         <a class="mail" id="email" href="mailto:vikashshankarsb@gmail.com">vikashshankarsb@gmail.com</a>
         <button class="btn ghost" id="copy" type="button">Copy email</button>
